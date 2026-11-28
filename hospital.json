@@ -3,7 +3,7 @@
   "address": "Pangani, Murang'a Road, Nairobi",
   "hours": "Open 24 hours",
   "system_name": "Patient Track System",
-  "banner": "Prototype · Fictional data",
+  "banner": "Demo prototype · Fictional data · Not an official hospital system",
   "lab_extension": "204 (demo)",
   "steps": [
     {"key": "registered", "label": "Registered", "room": "Reception (demo)", "expected_minutes": 5, "roles": ["reception"]},
