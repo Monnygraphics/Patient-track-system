@@ -9,3 +9,6 @@ dist/
 
 # Python
 __pycache__/
+
+.vercel
+.env*

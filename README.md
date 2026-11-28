@@ -4,6 +4,12 @@
 
 A hackathon prototype made with Guru Nanak Ramgarhia Sikh Hospital in mind. It is **not** approved by or connected to the hospital. **All data is fictional.**
 
+## Online demo
+
+<https://gnh-track.vercel.app>
+
+Fictional data only. Anyone with the link can use it, so never type real details. The online copy keeps its data in temporary storage: changes can disappear at any time, and the local app below is the dependable one for a recording.
+
 ## Set up (internet needed once)
 
 You need Python 3.10 or newer and the current Node.js LTS. Run these from the project folder.
