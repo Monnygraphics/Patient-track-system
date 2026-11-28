@@ -80,6 +80,75 @@ def step_views(steps: dict, at: datetime | None = None) -> list:
     return out
 
 
+SAY = {
+    "registered": "You are being registered.",
+    "with_doctor": "You are at the consultation stage.",
+    "test_ordered": "The doctor is arranging your next step.",
+    "sample_taken": "We are waiting to collect your sample.",
+    "in_lab": "Your sample is in the laboratory.",
+    "result_ready": "The laboratory is preparing your result.",
+    "doctor_review": "Your result is with the doctor for review.",
+    "summary_approved": "The doctor is preparing your next steps.",
+}
+# Only these replies are repeated to a patient. Others stay between staff.
+SAY_REPLY = {"Ready soon": "We have been told it will be ready soon.",
+             "Still processing": "We have been told it is still being processed."}
+
+
+def say_to_patient(steps: list, current: str | None, summary: dict, messages: list) -> str:
+    """A plain sentence built only from recorded steps and doctor-approved text."""
+    if current is None:
+        return summary["tell_patient"] if summary["status"] == "approved" else "Let me confirm your next step."
+    if any(s["missing"] for s in steps):
+        return "Let me confirm where your visit has reached."
+    step = next(s for s in steps if s["key"] == current)
+    line = SAY[current]
+    asked = [m for m in messages if m["step"] == current]
+    reply = asked[-1]["reply"] if asked else None
+    if step["delayed"]:
+        line += " This is taking longer than usual."
+    if reply in SAY_REPLY:
+        line += " " + SAY_REPLY[reply]
+    elif asked and not reply:
+        line += " We have asked for an update."
+    elif step["delayed"]:
+        line += " Let me ask for an update."
+    return line
+
+
+def initials(name: str) -> str:
+    """For screens a patient may see."""
+    return "".join(part[0].upper() + "." for part in name.split())
+
+
+def board_row(record: dict) -> dict:
+    """One line of the desk board: no names, no clinical fields."""
+    patient = record["patient"]
+    steps = step_views(record["steps"])
+    current = current_step(record["steps"])
+    step = next((s for s in steps if s["key"] == current), None)
+    missing = any(s["missing"] for s in steps)
+    if current is None:
+        group = "complete"
+    elif step["delayed"]:
+        group = "delayed"
+    elif missing:
+        group = "missing"
+    elif current == "summary_approved":
+        group = "summary"
+    else:
+        group = "on_time"
+    asked = [m for m in record["messages"] if m["step"] == current]
+    return {
+        "id": patient["id"], "file_number": patient["file_number"],
+        "initials": initials(patient["full_name"]), "group": group,
+        "label": step["label"] if step else "Visit complete",
+        "actual_minutes": step["actual_minutes"] if step else None,
+        "expected_minutes": step["expected_minutes"] if step else None,
+        "asked": bool(asked), "reply": asked[-1]["reply"] if asked else None,
+    }
+
+
 def view_summary(role: str, summary: dict) -> dict | None:
     if role not in SEES_SUMMARY:
         return None
@@ -111,6 +180,8 @@ def view_profile(role: str, record: dict, everyone: list) -> dict:
     summary = view_summary(role, record["summary"])
     if summary is not None:
         out["summary"] = summary
+    if role in ("reception", "nurse"):
+        out["say"] = say_to_patient(out["steps"], current, record["summary"], record["messages"])
     test = record["test"]
     if test and TEST_FIELDS[role]:
         shown = {f: test[f] for f in TEST_FIELDS[role]}

@@ -72,8 +72,21 @@ class SummaryIn(BaseModel):
 
 @app.get("/api/settings")
 def settings():
-    keep = ("name", "system_name", "banner", "lab_extension", "steps", "quick_messages", "quick_replies")
+    keep = ("name", "address", "hours", "system_name", "banner", "lab_extension", "steps",
+            "quick_messages", "quick_replies")
     return {k: rules.SETTINGS[k] for k in keep}
+
+
+@app.get("/api/board")
+def board(r: str = Depends(role)):
+    """Who needs attention. Longest overrun first."""
+    order = ("delayed", "missing", "summary", "on_time", "complete")
+    with db.connect() as con:
+        rows = [rules.board_row(db.get_patient(con, i)) for i, _ in db.all_patient_names(con)]
+    over = lambda x: (x["actual_minutes"] or 0) - (x["expected_minutes"] or 0)
+    rows.sort(key=lambda x: (order.index(x["group"]), -over(x)))
+    return {"counts": {g: sum(x["group"] == g for x in rows) for g in order},
+            "rows": [x for x in rows if x["group"] != "complete"]}
 
 
 @app.get("/api/patients")

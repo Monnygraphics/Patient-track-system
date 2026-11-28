@@ -12,6 +12,7 @@ This file is the team's single source of truth. If something changes, change it 
 4. A live map of the visit sits above the step list. Position follows recorded steps.
 5. Summaries use templates only. AI drafting and `.env.example` are not built.
 6. `db.py` functions take a database connection first, and demo data comes from `data/make_patients.py`.
+7. Added after a stress test (`docs/STRESS-TEST.md`): hospital styling, a desk board (`GET /api/board`) and a "Say to the patient" line.
 
 ---
 
