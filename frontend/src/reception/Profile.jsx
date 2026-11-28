@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowLeft, MessageCircle } from 'lucide-react'
 import { call, day, stateOf, time, usePoll } from '../api.js'
 import { Similar } from './Search.jsx'
 import Tracker from './Tracker.jsx'
@@ -10,7 +11,7 @@ export default function Profile({ id, role, staff, settings, back }) {
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
 
-  if (!p) return <p className="center">{error || 'Loading…'} <button onClick={back}>Back to search</button></p>
+  if (!p) return <p className="center">{error || 'Loading...'} <button onClick={back}>Back to search</button></p>
 
   const current = p.steps.find((s) => s.key === p.current_step)
   const state = current ? stateOf(current) : { id: 'done', label: 'Visit complete' }
@@ -32,18 +33,26 @@ export default function Profile({ id, role, staff, settings, back }) {
 
   return (
     <section className="profile">
-      <button className="link" onClick={back}>← New search</button>
-      <div className="row">
+      <button className="link" onClick={back}><ArrowLeft size={18} aria-hidden="true" />New search</button>
+      <div className={'identity ' + state.id}>
         <div>
           <h1>{p.full_name}</h1>
           <p className="muted">{p.age} years · Born {day(p.date_of_birth)} · {p.file_number}{p.phone && ` · ${p.phone}`} · Checked in {time(p.checked_in_at)}</p>
         </div>
         <div className="now">
-          {current && <span>Now: <strong>{current.label}</strong></span>}
-          <span className={'pill ' + state.id}>{state.label}</span>
+          <span className="muted">{current ? 'Now' : 'Status'}</span>
+          <strong>{current ? current.label : 'All steps finished'}</strong>
+          {current && current.actual_minutes !== null && <span>{current.actual_minutes} of {current.expected_minutes} min</span>}
         </div>
+        <span className={'pill big-pill ' + state.id}>{state.label}</span>
       </div>
       <Similar list={p.similar_names} />
+      {p.say && (
+        <div className="say">
+          <MessageCircle size={28} aria-hidden="true" />
+          <div><span>Say to the patient</span><p>{p.say}</p></div>
+        </div>
+      )}
       {(error || problem) && <p className="error" role="alert">{problem || error}</p>}
 
       <div className="columns">
