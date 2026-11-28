@@ -1,50 +1,67 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Search as Lens, TriangleAlert } from 'lucide-react'
 import { call, day, time } from '../api.js'
 
 export function Similar({ list }) {
   if (!list.length) return null
-  return <p className="warn">Similar name: {list.map((p) => `${p.full_name} (${p.file_number})`).join(', ')}. Check before selecting.</p>
+  return <p className="warn"><TriangleAlert size={18} aria-hidden="true" />Similar name: {list.map((p) => `${p.full_name} (${p.file_number})`).join(', ')}. Check before selecting.</p>
 }
 
-export default function Search({ role, open }) {
+export default function Search({ role, open, picked }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState(null)
   const [error, setError] = useState('')
   const [checking, setChecking] = useState(null)
   const verify = role === 'reception' || role === 'nurse'
+  const select = (p) => (verify ? setChecking(p) : open(p.id))
+
+  const find = (text) => {
+    setError('')
+    return call(role, '/patients?q=' + encodeURIComponent(text))
+      .then((list) => { setResults(list); return list })
+      .catch((err) => { setResults(null); setError(err.message); return [] })
+  }
+
+  // A row picked on the desk board goes through the same identity check.
+  useEffect(() => {
+    if (!picked) return
+    setQuery(picked.file_number)
+    find(picked.file_number).then((list) => list[0] && select(list[0]))
+  }, [picked])
 
   const search = (e) => {
     e.preventDefault()
-    setError('')
     if (query.trim().length < 2) { setResults(null); setError('Type at least 2 characters.'); return }
-    call(role, '/patients?q=' + encodeURIComponent(query.trim()))
-      .then(setResults)
-      .catch((err) => { setResults(null); setError(err.message) })
+    find(query.trim())
   }
 
   return (
     <section className="search">
       <h1>Find a patient</h1>
+      <p className="muted">Search by up to three names, or by file number.</p>
       <form onSubmit={search}>
-        <input autoFocus aria-label="Name or file number" placeholder="Name or file number" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <div className="field">
+          <Lens size={22} aria-hidden="true" />
+          <input autoFocus aria-label="Name or file number" placeholder="e.g. Amina Otieno or F-0001" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </div>
         <button className="primary">Search</button>
       </form>
       {error && <p className="error">{error}</p>}
-      {results && !results.length && <p>No patient found. Check the spelling or file number.</p>}
+      {results && !results.length && <p className="card">No patient found. Check the spelling or file number.</p>}
       {results?.map((p) => (
-        <article className="card" key={p.id}>
+        <article className="card result" key={p.id}>
           <div className="row">
             <div>
               <h2>{p.full_name}</h2>
               <p className="muted">{p.age} years · Born {day(p.date_of_birth)} · {p.file_number} · Checked in {time(p.checked_in_at)}</p>
             </div>
-            <button className="primary" onClick={() => (verify ? setChecking(p) : open(p.id))}>Select</button>
+            <button className="primary" onClick={() => select(p)}>Select</button>
           </div>
           <Similar list={p.similar_names} />
         </article>
       ))}
       {checking && (
-        <div className="overlay">
+        <div className="overlay" onKeyDown={(e) => e.key === 'Escape' && setChecking(null)}>
           <div className="card dialog" role="dialog" aria-modal="true" aria-label="Confirm identity">
             <h2>Confirm with the patient</h2>
             <p>Ask for the date of birth and check-in time.</p>

@@ -20,6 +20,8 @@ Run `python backend/seed.py` again before a demo or recording. Timers keep runni
 
 ## What it does
 
+- **Desk board:** delayed visits first, then missing updates. Initials and file numbers only, because patients may see the screen.
+- **Say to the patient:** a plain sentence built from recorded steps and doctor-approved text.
 - Search by up to three names or a file number, with similar name warnings.
 - Reception confirms identity, then sees a live map and step list. Late steps turn red.
 - **Notify:** reception or a nurse sends a message to the lab or doctor, who replies with one tap. The desk phone still works for calls.
@@ -36,6 +38,10 @@ Run `python backend/seed.py` again before a demo or recording. Timers keep runni
 - Waiting times, room names and the lab extension are demo values. Change them in `hospital.json`.
 - AI drafting is not built. Summaries use templates.
 - `data/supabase-schema.sql` on the `data` branch is not used by this app.
+
+## Is it ready for a hospital?
+
+Not yet. Read [docs/STRESS-TEST.md](docs/STRESS-TEST.md) for the verdict, evidence, blockers and plan.
 
 ## Tests
 

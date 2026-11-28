@@ -154,3 +154,42 @@ def test_message_reaches_lab_and_reply_returns():
     assert get(1)["messages"][0]["reply"] == "Ready soon"
     assert get(1)["current_step"] == "in_lab"
     assert client.get("/api/messages", headers=h("lab")).json() == []
+
+
+def board(role="reception"):
+    return client.get("/api/board", headers=h(role)).json()
+
+
+def test_board_orders_delays_first_and_hides_names_and_clinical_detail():
+    data = board()
+    assert [r["id"] for r in data["rows"][:3]] == [1, 12, 18]
+    assert data["counts"]["delayed"] == 3 and data["counts"]["missing"] == 2
+    assert sum(data["counts"].values()) == 30
+    text = json.dumps(data)
+    for word in ("Amina", "Otieno", "full_name", "phone", '"test"', "sample_number", "urgency", "result\":", "allergies", "reason"):
+        assert word not in text
+    assert data["rows"][0]["initials"] == "A.W.O."
+    assert client.get("/api/board", headers=h("visitor")).status_code == 403
+
+
+def test_say_to_patient_follows_delay_message_and_reply():
+    assert get(1)["say"].endswith("This is taking longer than usual. Let me ask for an update.")
+    post("/api/patients/1/messages", "reception", {"by": "R", "note": "Any update?"})
+    assert get(1)["say"].endswith("We have asked for an update.")
+    mid = get(1)["messages"][0]["id"]
+    post(f"/api/messages/{mid}/reply", "lab", {"by": "L", "reply": "Sample needs repeating"})
+    assert "repeat" not in get(1)["say"].lower()
+    post("/api/patients/21/messages", "reception", {"by": "R", "note": "Any update?"})
+    mid = get(21)["messages"][0]["id"]
+    post(f"/api/messages/{mid}/reply", "lab", {"by": "L", "reply": "Ready soon"})
+    assert get(21)["say"] == "Your sample is in the laboratory. We have been told it will be ready soon."
+
+
+def test_say_uses_only_approved_text_and_admits_missing_updates():
+    assert get(5)["say"] == "Let me confirm where your visit has reached."
+    assert get(9)["say"] == "The doctor is preparing your next steps."
+    post("/api/patients/9/summary/draft", "doctor", {"notes": ""})
+    assert get(9)["say"] == "The doctor is preparing your next steps."
+    post("/api/patients/9/summary/approve", "doctor")
+    assert get(9)["say"] == "We will call your name when the doctor is ready"
+    assert "say" not in get(9, "lab")
