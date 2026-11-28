@@ -1,0 +1,18 @@
+{
+  "name": "Guru Nanak Ramgarhia Sikh Hospital",
+  "system_name": "Patient Track System",
+  "banner": "Prototype · Fictional data",
+  "lab_extension": "204 (demo)",
+  "steps": [
+    {"key": "registered", "label": "Registered", "room": "Reception (demo)", "expected_minutes": 5, "roles": ["reception"]},
+    {"key": "with_doctor", "label": "With doctor", "room": "Consultation room (demo)", "expected_minutes": 15, "roles": ["doctor"]},
+    {"key": "test_ordered", "label": "Lab test ordered", "room": "Doctor's desk (demo)", "expected_minutes": 5, "roles": ["doctor"]},
+    {"key": "sample_taken", "label": "Sample taken", "room": "Sample room (demo)", "expected_minutes": 10, "roles": ["nurse", "lab"]},
+    {"key": "in_lab", "label": "In lab", "room": "Laboratory (demo)", "expected_minutes": 45, "roles": ["lab"]},
+    {"key": "result_ready", "label": "Result ready", "room": "Results counter (demo)", "expected_minutes": 5, "roles": ["lab"]},
+    {"key": "doctor_review", "label": "Doctor review", "room": "Review room (demo)", "expected_minutes": 15, "roles": ["doctor"]},
+    {"key": "summary_approved", "label": "Next steps ready", "room": "Front desk (demo)", "expected_minutes": 5, "roles": ["doctor"]}
+  ],
+  "quick_messages": ["Patient is asking at the desk. Any update?", "Please confirm the expected time.", "Patient needs to leave soon."],
+  "quick_replies": ["Still processing", "Ready soon", "Sample needs repeating", "Please send the patient to us", "Done, updating the system now"]
+}

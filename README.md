@@ -1,0 +1,58 @@
+# Patient Track System
+
+"Where are my results?" Reception searches once and sees where the patient is, what is late and what to tell them.
+
+A hackathon prototype made with Guru Nanak Ramgarhia Sikh Hospital in mind. It is **not** approved by or connected to the hospital. **All data is fictional.**
+
+## Set up (internet needed once)
+
+You need Python 3.10 or newer and the current Node.js LTS. Run these from the project folder.
+
+1. `pip install -r backend/requirements.txt`
+2. `cd frontend && npm install && npm run build && cd ..`
+3. `python backend/seed.py`
+4. `python -m uvicorn main:app --app-dir backend`
+5. Open <http://localhost:8000>
+
+After step 2, the app runs with the internet off.
+
+Run `python backend/seed.py` again before a demo or recording. Timers keep running, so on-time patients turn "Delayed".
+
+## What it does
+
+- Search by up to three names or a file number, with similar name warnings.
+- Reception confirms identity, then sees a live map and step list. Late steps turn red.
+- **Notify:** reception or a nurse sends a message to the lab or doctor, who replies with one tap. The desk phone still works for calls.
+- Staff mark their own steps done. A doctor drafts a summary from a template, edits it and approves it.
+- Reception sees "Summary pending" until a doctor approves.
+
+## Privacy and limits
+
+- The server builds each response from an allow list for the role. Reception never receives reason for visit, allergies, test details, results, doctor notes or drafts.
+- Replies from the lab and doctor come from a fixed list, so results cannot be typed into them.
+- Messages typed by reception or nurses are free text. Do not put clinical detail in them.
+- **The role switch is a demo, not security.** Anyone can choose any role. Real use needs staff logins, access logs, encryption, backups and a data protection review.
+- The map is a made-up floor plan. A patient's position follows the steps staff record. Nothing tracks the patient.
+- Waiting times, room names and the lab extension are demo values. Change them in `hospital.json`.
+- AI drafting is not built. Summaries use templates.
+- `data/supabase-schema.sql` on the `data` branch is not used by this app.
+
+## Tests
+
+`python -m pytest backend/tests`
+
+| # | Check | How |
+|---|---|---|
+| 1 | "Mohamed Ahmed" warns about the lookalike | Automated |
+| 2-4 | File number, unknown name, names in any order | Automated |
+| 5 | In lab 70 of 45 minutes shows "Delayed" | Automated |
+| 6 | "Update missing" (F-0005, F-0016) | Automated |
+| 7 | Reception response has no clinical fields | Automated |
+| 8-9 | Wrong role 403, out of order 409 | Automated |
+| 10-11 | Draft stays hidden, approval shows four fields | Automated |
+| 12 | Internet off, app still works | Check by hand |
+| 13 | Fresh laptop, README only | Check by hand |
+
+## Licence
+
+MIT. See `LICENSE`.
