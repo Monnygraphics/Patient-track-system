@@ -1,0 +1,2162 @@
+{
+ "patients": [
+  {
+   "id": 1,
+   "full_name": "Amina Wanjiru Otieno",
+   "date_of_birth": "1991-04-12",
+   "file_number": "F-0001",
+   "phone": "0700 000 001",
+   "checked_in_minutes_ago": 95,
+   "reason_for_visit": "Stomach pain (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Malaria test",
+    "urgency": "routine",
+    "sample_number": "S-1001",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 95,
+     "finished_minutes_ago": 93,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 93,
+     "finished_minutes_ago": 80,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 80,
+     "finished_minutes_ago": 77,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 77,
+     "finished_minutes_ago": 70,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "in_progress",
+     "started_minutes_ago": 70
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 2,
+   "full_name": "Brian Kiptoo Cheruiyot",
+   "date_of_birth": "1987-04-02",
+   "file_number": "F-0002",
+   "phone": "0700 000 002",
+   "checked_in_minutes_ago": 0,
+   "reason_for_visit": "Fever (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "with_doctor",
+     "status": "pending"
+    },
+    {
+     "key": "test_ordered",
+     "status": "pending"
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 3,
+   "full_name": "Cynthia Achieng Owino",
+   "date_of_birth": "1995-11-19",
+   "file_number": "F-0003",
+   "phone": "0700 000 003",
+   "checked_in_minutes_ago": 105,
+   "reason_for_visit": "Stomach pain (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Full blood count",
+    "urgency": "routine",
+    "sample_number": "S-1003",
+    "result": "Fictional result for demo"
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 105,
+     "finished_minutes_ago": 102,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 102,
+     "finished_minutes_ago": 94,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 94,
+     "finished_minutes_ago": 92,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 92,
+     "finished_minutes_ago": 84,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 84,
+     "finished_minutes_ago": 45,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "done",
+     "started_minutes_ago": 45,
+     "finished_minutes_ago": 43,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "doctor_review",
+     "status": "done",
+     "started_minutes_ago": 43,
+     "finished_minutes_ago": 33,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "summary_approved",
+     "status": "done",
+     "started_minutes_ago": 33,
+     "finished_minutes_ago": 31,
+     "by": "Doctor A",
+     "role": "doctor"
+    }
+   ],
+   "summary": {
+    "status": "approved",
+    "next_step": "Collect medicine at the pharmacy",
+    "go_to": "Pharmacy window 2",
+    "tell_patient": "Your next stop is the pharmacy.",
+    "help_needed": "",
+    "approved_by": "Doctor A",
+    "approved_minutes_ago": 31
+   }
+  },
+  {
+   "id": 4,
+   "full_name": "Daniel Mwangi Karanja",
+   "date_of_birth": "1980-01-08",
+   "file_number": "F-0004",
+   "phone": "0700 000 004",
+   "checked_in_minutes_ago": 0,
+   "reason_for_visit": "Fever (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "with_doctor",
+     "status": "pending"
+    },
+    {
+     "key": "test_ordered",
+     "status": "pending"
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 5,
+   "full_name": "Esther Nyambura Gitau",
+   "date_of_birth": "1989-02-19",
+   "file_number": "F-0005",
+   "phone": "0700 000 005",
+   "checked_in_minutes_ago": 49,
+   "reason_for_visit": "Stomach pain (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Malaria test",
+    "urgency": "routine",
+    "sample_number": "S-1005",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 49,
+     "finished_minutes_ago": 46,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 46,
+     "finished_minutes_ago": 33,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 33,
+     "finished_minutes_ago": 29,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 29,
+     "finished_minutes_ago": 3,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 6,
+   "full_name": "Faith Chebet Rotich",
+   "date_of_birth": "1961-10-19",
+   "file_number": "F-0006",
+   "phone": "0700 000 006",
+   "checked_in_minutes_ago": 3,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 3,
+     "finished_minutes_ago": 0,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "test_ordered",
+     "status": "pending"
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 7,
+   "full_name": "Mohammed Ahmed",
+   "date_of_birth": "1992-02-03",
+   "file_number": "F-0007",
+   "phone": "0700 000 007",
+   "checked_in_minutes_ago": 25,
+   "reason_for_visit": "Headache (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Blood sugar",
+    "urgency": "urgent",
+    "sample_number": "S-1007",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 25,
+     "finished_minutes_ago": 22,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 22,
+     "finished_minutes_ago": 15,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 15,
+     "finished_minutes_ago": 13,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 13,
+     "finished_minutes_ago": 8,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "in_progress",
+     "started_minutes_ago": 8
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 8,
+   "full_name": "Mohamed Ahmed",
+   "date_of_birth": "1978-05-08",
+   "file_number": "F-0008",
+   "phone": "0700 000 008",
+   "checked_in_minutes_ago": 6,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 6,
+     "finished_minutes_ago": 1,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "in_progress",
+     "started_minutes_ago": 1
+    },
+    {
+     "key": "test_ordered",
+     "status": "pending"
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 9,
+   "full_name": "Hassan Juma Bakari",
+   "date_of_birth": "1973-10-03",
+   "file_number": "F-0009",
+   "phone": "0700 000 009",
+   "checked_in_minutes_ago": 81,
+   "reason_for_visit": "Stomach pain (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Full blood count",
+    "urgency": "routine",
+    "sample_number": "S-1009",
+    "result": "Fictional result for demo"
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 81,
+     "finished_minutes_ago": 76,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 76,
+     "finished_minutes_ago": 64,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 64,
+     "finished_minutes_ago": 59,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 59,
+     "finished_minutes_ago": 52,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 52,
+     "finished_minutes_ago": 12,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "done",
+     "started_minutes_ago": 12,
+     "finished_minutes_ago": 10,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "doctor_review",
+     "status": "done",
+     "started_minutes_ago": 10,
+     "finished_minutes_ago": 0,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "summary_approved",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 10,
+   "full_name": "Irene Moraa Nyakundi",
+   "date_of_birth": "2003-06-05",
+   "file_number": "F-0010",
+   "phone": "0700 000 010",
+   "checked_in_minutes_ago": 3,
+   "reason_for_visit": "Check-up (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 3,
+     "finished_minutes_ago": 0,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "test_ordered",
+     "status": "pending"
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 11,
+   "full_name": "James Kariuki Njoroge",
+   "date_of_birth": "1959-02-09",
+   "file_number": "F-0011",
+   "phone": "0700 000 011",
+   "checked_in_minutes_ago": 93,
+   "reason_for_visit": "Fever (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Blood sugar",
+    "urgency": "routine",
+    "sample_number": "S-1011",
+    "result": "Fictional result for demo"
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 93,
+     "finished_minutes_ago": 88,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 88,
+     "finished_minutes_ago": 74,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 74,
+     "finished_minutes_ago": 70,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 70,
+     "finished_minutes_ago": 60,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 60,
+     "finished_minutes_ago": 28,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "done",
+     "started_minutes_ago": 28,
+     "finished_minutes_ago": 24,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "doctor_review",
+     "status": "done",
+     "started_minutes_ago": 24,
+     "finished_minutes_ago": 9,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "summary_approved",
+     "status": "done",
+     "started_minutes_ago": 9,
+     "finished_minutes_ago": 7,
+     "by": "Doctor A",
+     "role": "doctor"
+    }
+   ],
+   "summary": {
+    "status": "approved",
+    "next_step": "Return to the doctor",
+    "go_to": "Room 3",
+    "tell_patient": "The doctor is ready to see you.",
+    "help_needed": "Wheelchair",
+    "approved_by": "Doctor A",
+    "approved_minutes_ago": 7
+   }
+  },
+  {
+   "id": 12,
+   "full_name": "Khadija Salim Omar",
+   "date_of_birth": "1996-10-22",
+   "file_number": "F-0012",
+   "phone": "0700 000 012",
+   "checked_in_minutes_ago": 32,
+   "reason_for_visit": "Check-up (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 32,
+     "finished_minutes_ago": 28,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "in_progress",
+     "started_minutes_ago": 28
+    },
+    {
+     "key": "test_ordered",
+     "status": "pending"
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 13,
+   "full_name": "Lucy Wambui Maina",
+   "date_of_birth": "1956-08-12",
+   "file_number": "F-0013",
+   "phone": "0700 000 013",
+   "checked_in_minutes_ago": 17,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 17,
+     "finished_minutes_ago": 13,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 13,
+     "finished_minutes_ago": 0,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 14,
+   "full_name": "Grace Wanjiku Kamau",
+   "date_of_birth": "1958-04-25",
+   "file_number": "F-0014",
+   "phone": "0700 000 014",
+   "checked_in_minutes_ago": 13,
+   "reason_for_visit": "Headache (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 13,
+     "finished_minutes_ago": 8,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 8,
+     "finished_minutes_ago": 0,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "sample_taken",
+     "status": "pending"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 15,
+   "full_name": "Grace Wanjiku Kimau",
+   "date_of_birth": "1986-02-06",
+   "file_number": "F-0015",
+   "phone": "0700 000 015",
+   "checked_in_minutes_ago": 21,
+   "reason_for_visit": "Check-up (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Blood sugar",
+    "urgency": "routine",
+    "sample_number": null,
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 21,
+     "finished_minutes_ago": 16,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 16,
+     "finished_minutes_ago": 3,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 3,
+     "finished_minutes_ago": 0,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 16,
+   "full_name": "Martin Wekesa Barasa",
+   "date_of_birth": "2000-07-12",
+   "file_number": "F-0016",
+   "phone": "0700 000 016",
+   "checked_in_minutes_ago": 37,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Blood sugar",
+    "urgency": "routine",
+    "sample_number": "S-1016",
+    "result": "Fictional result for demo"
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 37,
+     "finished_minutes_ago": 33,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 33,
+     "finished_minutes_ago": 18,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 18,
+     "finished_minutes_ago": 13,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 13,
+     "finished_minutes_ago": 7,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "done",
+     "started_minutes_ago": 7,
+     "finished_minutes_ago": 3,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 17,
+   "full_name": "Nancy Atieno Ouko",
+   "date_of_birth": "1969-11-08",
+   "file_number": "F-0017",
+   "phone": "0700 000 017",
+   "checked_in_minutes_ago": 14,
+   "reason_for_visit": "Check-up (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Full blood count",
+    "urgency": "routine",
+    "sample_number": null,
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 14,
+     "finished_minutes_ago": 11,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 11,
+     "finished_minutes_ago": 2,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 2,
+     "finished_minutes_ago": 0,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 18,
+   "full_name": "Peter Mutua Musyoka",
+   "date_of_birth": "1955-03-14",
+   "file_number": "F-0018",
+   "phone": "0700 000 018",
+   "checked_in_minutes_ago": 40,
+   "reason_for_visit": "Stomach pain (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Malaria test",
+    "urgency": "routine",
+    "sample_number": null,
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 40,
+     "finished_minutes_ago": 36,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 36,
+     "finished_minutes_ago": 25,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 25,
+     "finished_minutes_ago": 22,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "in_progress",
+     "started_minutes_ago": 22
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 19,
+   "full_name": "Purity Kendi Muriuki",
+   "date_of_birth": "1984-11-26",
+   "file_number": "F-0019",
+   "phone": "0700 000 019",
+   "checked_in_minutes_ago": 15,
+   "reason_for_visit": "Check-up (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Blood sugar",
+    "urgency": "routine",
+    "sample_number": null,
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 15,
+     "finished_minutes_ago": 13,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 13,
+     "finished_minutes_ago": 4,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 4,
+     "finished_minutes_ago": 0,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "in_lab",
+     "status": "pending"
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 20,
+   "full_name": "Samuel Lekishon Saitoti",
+   "date_of_birth": "1965-02-11",
+   "file_number": "F-0020",
+   "phone": "0700 000 020",
+   "checked_in_minutes_ago": 97,
+   "reason_for_visit": "Fever (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Full blood count",
+    "urgency": "routine",
+    "sample_number": "S-1020",
+    "result": "Fictional result for demo"
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 97,
+     "finished_minutes_ago": 92,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 92,
+     "finished_minutes_ago": 82,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 82,
+     "finished_minutes_ago": 80,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 80,
+     "finished_minutes_ago": 74,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 74,
+     "finished_minutes_ago": 51,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "done",
+     "started_minutes_ago": 51,
+     "finished_minutes_ago": 46,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "doctor_review",
+     "status": "done",
+     "started_minutes_ago": 46,
+     "finished_minutes_ago": 32,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "summary_approved",
+     "status": "done",
+     "started_minutes_ago": 32,
+     "finished_minutes_ago": 30,
+     "by": "Doctor A",
+     "role": "doctor"
+    }
+   ],
+   "summary": {
+    "status": "approved",
+    "next_step": "Book a follow-up visit",
+    "go_to": "Front desk",
+    "tell_patient": "Please book your next visit before you leave.",
+    "help_needed": "",
+    "approved_by": "Doctor A",
+    "approved_minutes_ago": 30
+   }
+  },
+  {
+   "id": 21,
+   "full_name": "John Otieno Odhiambo",
+   "date_of_birth": "1978-10-01",
+   "file_number": "F-0021",
+   "phone": "0700 000 021",
+   "checked_in_minutes_ago": 31,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Full blood count",
+    "urgency": "urgent",
+    "sample_number": "S-1021",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 31,
+     "finished_minutes_ago": 29,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 29,
+     "finished_minutes_ago": 14,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 14,
+     "finished_minutes_ago": 11,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 11,
+     "finished_minutes_ago": 2,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "in_progress",
+     "started_minutes_ago": 2
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 22,
+   "full_name": "John Otieno Odiambo",
+   "date_of_birth": "1993-06-16",
+   "file_number": "F-0022",
+   "phone": "0700 000 022",
+   "checked_in_minutes_ago": 37,
+   "reason_for_visit": "Fever (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Full blood count",
+    "urgency": "routine",
+    "sample_number": "S-1022",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 37,
+     "finished_minutes_ago": 33,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 33,
+     "finished_minutes_ago": 22,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 22,
+     "finished_minutes_ago": 19,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 19,
+     "finished_minutes_ago": 11,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "in_progress",
+     "started_minutes_ago": 11
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 23,
+   "full_name": "Tabitha Nduku Kioko",
+   "date_of_birth": "1960-03-04",
+   "file_number": "F-0023",
+   "phone": "0700 000 023",
+   "checked_in_minutes_ago": 36,
+   "reason_for_visit": "Headache (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Malaria test",
+    "urgency": "routine",
+    "sample_number": "S-1023",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 36,
+     "finished_minutes_ago": 32,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 32,
+     "finished_minutes_ago": 18,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 18,
+     "finished_minutes_ago": 13,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 13,
+     "finished_minutes_ago": 5,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "in_progress",
+     "started_minutes_ago": 5
+    },
+    {
+     "key": "result_ready",
+     "status": "pending"
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 24,
+   "full_name": "Victor Ochieng Were",
+   "date_of_birth": "1968-09-12",
+   "file_number": "F-0024",
+   "phone": "0700 000 024",
+   "checked_in_minutes_ago": 11,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 11,
+     "finished_minutes_ago": 9,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 9,
+     "finished_minutes_ago": 0,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "not_needed"
+    },
+    {
+     "key": "sample_taken",
+     "status": "not_needed"
+    },
+    {
+     "key": "in_lab",
+     "status": "not_needed"
+    },
+    {
+     "key": "result_ready",
+     "status": "not_needed"
+    },
+    {
+     "key": "doctor_review",
+     "status": "not_needed"
+    },
+    {
+     "key": "summary_approved",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 25,
+   "full_name": "Winnie Jepkosgei Kiprono",
+   "date_of_birth": "1988-06-06",
+   "file_number": "F-0025",
+   "phone": "0700 000 025",
+   "checked_in_minutes_ago": 60,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Malaria test",
+    "urgency": "routine",
+    "sample_number": "S-1025",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 60,
+     "finished_minutes_ago": 56,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 56,
+     "finished_minutes_ago": 48,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 48,
+     "finished_minutes_ago": 44,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 44,
+     "finished_minutes_ago": 39,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 39,
+     "finished_minutes_ago": 0,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 26,
+   "full_name": "Yusuf Abdi Warsame",
+   "date_of_birth": "1970-07-24",
+   "file_number": "F-0026",
+   "phone": "0700 000 026",
+   "checked_in_minutes_ago": 56,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 56,
+     "finished_minutes_ago": 53,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 53,
+     "finished_minutes_ago": 43,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "not_needed"
+    },
+    {
+     "key": "sample_taken",
+     "status": "not_needed"
+    },
+    {
+     "key": "in_lab",
+     "status": "not_needed"
+    },
+    {
+     "key": "result_ready",
+     "status": "not_needed"
+    },
+    {
+     "key": "doctor_review",
+     "status": "not_needed"
+    },
+    {
+     "key": "summary_approved",
+     "status": "done",
+     "started_minutes_ago": 43,
+     "finished_minutes_ago": 39,
+     "by": "Doctor A",
+     "role": "doctor"
+    }
+   ],
+   "summary": {
+    "status": "approved",
+    "next_step": "Go home, follow up as advised",
+    "go_to": "Front desk",
+    "tell_patient": "You are done for today.",
+    "help_needed": "",
+    "approved_by": "Doctor A",
+    "approved_minutes_ago": 39
+   }
+  },
+  {
+   "id": 27,
+   "full_name": "Zawadi Mapenzi Katana",
+   "date_of_birth": "2005-05-16",
+   "file_number": "F-0027",
+   "phone": "0700 000 027",
+   "checked_in_minutes_ago": 59,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Malaria test",
+    "urgency": "routine",
+    "sample_number": "S-1027",
+    "result": null
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 59,
+     "finished_minutes_ago": 57,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 57,
+     "finished_minutes_ago": 50,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 50,
+     "finished_minutes_ago": 46,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 46,
+     "finished_minutes_ago": 38,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 38,
+     "finished_minutes_ago": 0,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "doctor_review",
+     "status": "pending"
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 28,
+   "full_name": "Collins Simiyu Wafula",
+   "date_of_birth": "1969-02-08",
+   "file_number": "F-0028",
+   "phone": "0700 000 028",
+   "checked_in_minutes_ago": 68,
+   "reason_for_visit": "Cough (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Blood sugar",
+    "urgency": "urgent",
+    "sample_number": "S-1028",
+    "result": "Fictional result for demo"
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 68,
+     "finished_minutes_ago": 66,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 66,
+     "finished_minutes_ago": 54,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 54,
+     "finished_minutes_ago": 50,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 50,
+     "finished_minutes_ago": 40,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 40,
+     "finished_minutes_ago": 4,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "done",
+     "started_minutes_ago": 4,
+     "finished_minutes_ago": 0,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "doctor_review",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  },
+  {
+   "id": 29,
+   "full_name": "Mercy Naliaka Wanyonyi",
+   "date_of_birth": "1996-06-26",
+   "file_number": "F-0029",
+   "phone": "0700 000 029",
+   "checked_in_minutes_ago": 35,
+   "reason_for_visit": "Fever (fictional)",
+   "allergies": "Penicillin (fictional)",
+   "doctor_notes": "Fictional note for demo.",
+   "test": null,
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 35,
+     "finished_minutes_ago": 30,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 30,
+     "finished_minutes_ago": 23,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "not_needed"
+    },
+    {
+     "key": "sample_taken",
+     "status": "not_needed"
+    },
+    {
+     "key": "in_lab",
+     "status": "not_needed"
+    },
+    {
+     "key": "result_ready",
+     "status": "not_needed"
+    },
+    {
+     "key": "doctor_review",
+     "status": "not_needed"
+    },
+    {
+     "key": "summary_approved",
+     "status": "done",
+     "started_minutes_ago": 23,
+     "finished_minutes_ago": 18,
+     "by": "Doctor A",
+     "role": "doctor"
+    }
+   ],
+   "summary": {
+    "status": "approved",
+    "next_step": "Wait for the nurse",
+    "go_to": "Waiting area B",
+    "tell_patient": "A nurse will call your name.",
+    "help_needed": "Interpreter",
+    "approved_by": "Doctor A",
+    "approved_minutes_ago": 18
+   }
+  },
+  {
+   "id": 30,
+   "full_name": "Kevin Gathogo Ndirangu",
+   "date_of_birth": "1982-11-11",
+   "file_number": "F-0030",
+   "phone": "0700 000 030",
+   "checked_in_minutes_ago": 66,
+   "reason_for_visit": "Check-up (fictional)",
+   "allergies": "None recorded",
+   "doctor_notes": "Fictional note for demo.",
+   "test": {
+    "name": "Full blood count",
+    "urgency": "routine",
+    "sample_number": "S-1030",
+    "result": "Fictional result for demo"
+   },
+   "steps": [
+    {
+     "key": "registered",
+     "status": "done",
+     "started_minutes_ago": 66,
+     "finished_minutes_ago": 63,
+     "by": "Reception A",
+     "role": "reception"
+    },
+    {
+     "key": "with_doctor",
+     "status": "done",
+     "started_minutes_ago": 63,
+     "finished_minutes_ago": 49,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "test_ordered",
+     "status": "done",
+     "started_minutes_ago": 49,
+     "finished_minutes_ago": 46,
+     "by": "Doctor A",
+     "role": "doctor"
+    },
+    {
+     "key": "sample_taken",
+     "status": "done",
+     "started_minutes_ago": 46,
+     "finished_minutes_ago": 36,
+     "by": "Nurse A",
+     "role": "nurse"
+    },
+    {
+     "key": "in_lab",
+     "status": "done",
+     "started_minutes_ago": 36,
+     "finished_minutes_ago": 2,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "result_ready",
+     "status": "done",
+     "started_minutes_ago": 2,
+     "finished_minutes_ago": 0,
+     "by": "Lab A",
+     "role": "lab"
+    },
+    {
+     "key": "doctor_review",
+     "status": "in_progress",
+     "started_minutes_ago": 0
+    },
+    {
+     "key": "summary_approved",
+     "status": "pending"
+    }
+   ],
+   "summary": {
+    "status": "pending",
+    "next_step": "",
+    "go_to": "",
+    "tell_patient": "",
+    "help_needed": ""
+   }
+  }
+ ]
+}

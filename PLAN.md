@@ -4,6 +4,15 @@ Claude Impact Lab: Health, Nairobi. Problem 6, Front desk and outreach. **Fictio
 
 This file is the team's single source of truth. If something changes, change it here and tell everyone.
 
+## Changes on build night (these override the sections below)
+
+1. Built for **Guru Nanak Ramgarhia Sikh Hospital** as a prototype with fictional data. Hospital name, steps, rooms, waiting times, lab extension and quick messages are in `hospital.json`.
+2. **"Call lab" is now "Notify".** Reception or a nurse sends an in-app message to the lab or doctor, who replies from a fixed list. The desk phone is still there for calls.
+3. The `calls` table and endpoint are replaced by `messages`: `POST /api/patients/{id}/messages` with `{"by": "", "note": ""}`, `POST /api/messages/{id}/reply` with `{"by": "", "reply": ""}`, and `GET /api/messages`.
+4. A live map of the visit sits above the step list. Position follows recorded steps.
+5. Summaries use templates only. AI drafting and `.env.example` are not built.
+6. `db.py` functions take a database connection first, and demo data comes from `data/make_patients.py`.
+
 ---
 
 ## 0. Read this first (5 minutes)
