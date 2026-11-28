@@ -1,0 +1,11 @@
+# Secrets and local data
+.env
+*.key
+*.db
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Python
+__pycache__/
