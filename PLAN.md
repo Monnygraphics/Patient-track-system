@@ -1,4 +1,4 @@
-# Where's My Result: Team Build Plan
+# Patient Track System: Team Build Plan
 
 Claude Impact Lab: Health, Nairobi. Problem 6, Front desk and outreach. **Fictional data only.**
 
@@ -161,7 +161,7 @@ The **backend** removes hidden fields. Hiding them only on screen is not enough.
 - Node: current LTS version
 
 ```
-wheres-my-result/
+Patient-track-system/
   PLAN.md              P5
   README.md            P5
   LICENSE              P5
@@ -437,12 +437,12 @@ plain English before changing anything.
 
 ### Lead only (once)
 
-Needs Git, the GitHub CLI and a GitHub account. Put `PLAN.md` in a new folder named `wheres-my-result`. If the repo already exists, only add `PLAN.md`, commit and push.
+Needs Git, the GitHub CLI and a GitHub account. Put `PLAN.md` in a new folder named `Patient-track-system`. If the repo already exists, only add `PLAN.md`, commit and push.
 
 Prompt for Claude Code on the lead's laptop:
 
 ```
-Set up this folder as a public GitHub repo called wheres-my-result. Check that
+Set up this folder as a public GitHub repo called Patient-track-system. Check that
 git and gh are installed and tell me if I need to run gh auth login. Add a
 .gitignore covering .env, *.key, *.db, node_modules/, dist/ and __pycache__/.
 Commit PLAN.md and .gitignore on main, create and push branches data, backend,
@@ -455,7 +455,7 @@ Then on GitHub: **Settings, Collaborators, Add people**.
 
 ```
 git clone <repo-url>
-cd wheres-my-result
+cd Patient-track-system
 git switch <your-branch>
 ```
 
@@ -571,7 +571,7 @@ App name, current view (Reception by default), staff name box, role switch, labe
 
 ```
 +--------------------------------------------------+
-|  Where's My Result          View: Reception  [v] |
+|  Patient Track System       View: Reception  [v] |
 |  [ Name or file number...              ] Search  |
 +--------------------------------------------------+
 |  Mohammed Ahmed   34 yrs  DOB 03 Feb 1992        |
