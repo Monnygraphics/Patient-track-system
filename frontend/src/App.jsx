@@ -63,6 +63,7 @@ export default function App({ user, signOut }) {
 
   const [page, id] = route.split('/')
   const verify = role === 'reception' || role === 'nurse'
+  const canRegister = role === 'reception'
   const open = (patientId) => { setPicked(null); go('patient/' + patientId) }
   // Front desk always confirms identity first.
   const pick = (row) => {
@@ -80,7 +81,7 @@ export default function App({ user, signOut }) {
   ] : [
     ['home', 'Home', Home],
     ['patients', 'Patients', Users],
-    ...(verify ? [['register', 'Register', UserPlus]] : []),
+    ...(canRegister ? [['register', 'Register', UserPlus]] : []),
     ['messages', 'Messages', MessageSquare],
     ['reports', 'Reports', BarChart3, 'extra'],
     ['account', 'Account', ShieldCheck, 'extra'],
@@ -100,7 +101,7 @@ export default function App({ user, signOut }) {
     body = <Profile key={role + id} id={Number(id)} role={role} staff={staff} settings={settings} back={() => go('home')} />
   } else if (page === 'patients' || page === 'completed') {
     body = <Patients key={page + role} role={role} pick={pick} start={page === 'completed' ? 'complete' : 'all'} />
-  } else if (page === 'register' && verify) {
+  } else if (page === 'register' && canRegister) {
     body = <Register role={role} staff={staff} open={open} />
   } else if (page === 'messages') {
     body = <Messages key={role} role={role} staff={staff} settings={settings} pick={pick} />

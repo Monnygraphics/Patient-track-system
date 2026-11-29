@@ -167,7 +167,7 @@ def reports(r: str = Depends(role)):
 
 @app.post("/api/patients")
 def register(body: NewPatient, r: str = Depends(role)):
-    allow(r, "reception", "nurse")
+    allow(r, "reception")
     name = " ".join(body.full_name.split())
     if len(name.split()) < 2:
         raise HTTPException(422, "Enter at least two names.")

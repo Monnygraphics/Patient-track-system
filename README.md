@@ -31,7 +31,7 @@ Run `python backend/seed.py` again before a demo or recording. Timers keep runni
 - **Sign in:** every person has an account. An administrator adds, edits, suspends, deletes and resets users, and sees account activity. Each role gets its own screens, and the server refuses everything else.
 - **First run:** starting accounts are made with random passwords in `backend/demo-logins.txt` (never committed).
 - **Menu:** Home, Patients, Register, Messages, Reports, Account and Help, depending on your role. Administrators get Users, Activity, Settings and Account.
-- **Register:** reception or a nurse starts a new visit, with a warning when the name looks like an existing one.
+- **Register:** only reception starts a new visit, with a warning when the name looks like an existing one.
 - **Settings:** your name, larger text, rooms, waiting times, quick messages and reloading the starting patients.
 - **Desk board:** delayed visits first, then missing updates. Initials and file numbers only, because patients may see the screen.
 - **Say to the patient:** a plain sentence built from recorded steps and doctor-approved text.

@@ -239,7 +239,8 @@ NEW = {"by": "Reception A", "full_name": "Ruth Chepkemoi Lagat", "date_of_birth"
 
 
 def test_register_patient_then_walk_the_visit():
-    assert post("/api/patients", "lab", NEW).status_code == 403
+    for other in ("nurse", "lab", "doctor", "admin"):
+        assert post("/api/patients", other, NEW).status_code == 403
     made = post("/api/patients", "reception", NEW).json()
     pid = made["id"]
     assert made["file_number"] == "F-0031" and made["current_step"] == "registered"
