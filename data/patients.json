@@ -7,9 +7,9 @@
    "file_number": "F-0001",
    "phone": "0700 000 001",
    "checked_in_minutes_ago": 95,
-   "reason_for_visit": "Stomach pain (fictional)",
+   "reason_for_visit": "Stomach pain",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Malaria test",
     "urgency": "routine",
@@ -82,9 +82,9 @@
    "file_number": "F-0002",
    "phone": "0700 000 002",
    "checked_in_minutes_ago": 0,
-   "reason_for_visit": "Fever (fictional)",
+   "reason_for_visit": "Fever",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -136,14 +136,14 @@
    "file_number": "F-0003",
    "phone": "0700 000 003",
    "checked_in_minutes_ago": 105,
-   "reason_for_visit": "Stomach pain (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Stomach pain",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Full blood count",
     "urgency": "routine",
     "sample_number": "S-1003",
-    "result": "Fictional result for demo"
+    "result": "Within normal range"
    },
    "steps": [
     {
@@ -228,9 +228,9 @@
    "file_number": "F-0004",
    "phone": "0700 000 004",
    "checked_in_minutes_ago": 0,
-   "reason_for_visit": "Fever (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Fever",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -282,9 +282,9 @@
    "file_number": "F-0005",
    "phone": "0700 000 005",
    "checked_in_minutes_ago": 49,
-   "reason_for_visit": "Stomach pain (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Stomach pain",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Malaria test",
     "urgency": "routine",
@@ -356,9 +356,9 @@
    "file_number": "F-0006",
    "phone": "0700 000 006",
    "checked_in_minutes_ago": 3,
-   "reason_for_visit": "Cough (fictional)",
+   "reason_for_visit": "Cough",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -414,9 +414,9 @@
    "file_number": "F-0007",
    "phone": "0700 000 007",
    "checked_in_minutes_ago": 25,
-   "reason_for_visit": "Headache (fictional)",
+   "reason_for_visit": "Headache",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Blood sugar",
     "urgency": "urgent",
@@ -489,9 +489,9 @@
    "file_number": "F-0008",
    "phone": "0700 000 008",
    "checked_in_minutes_ago": 6,
-   "reason_for_visit": "Cough (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Cough",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -547,14 +547,14 @@
    "file_number": "F-0009",
    "phone": "0700 000 009",
    "checked_in_minutes_ago": 81,
-   "reason_for_visit": "Stomach pain (fictional)",
+   "reason_for_visit": "Stomach pain",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Full blood count",
     "urgency": "routine",
     "sample_number": "S-1009",
-    "result": "Fictional result for demo"
+    "result": "Within normal range"
    },
    "steps": [
     {
@@ -634,9 +634,9 @@
    "file_number": "F-0010",
    "phone": "0700 000 010",
    "checked_in_minutes_ago": 3,
-   "reason_for_visit": "Check-up (fictional)",
+   "reason_for_visit": "Check-up",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -692,14 +692,14 @@
    "file_number": "F-0011",
    "phone": "0700 000 011",
    "checked_in_minutes_ago": 93,
-   "reason_for_visit": "Fever (fictional)",
+   "reason_for_visit": "Fever",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Blood sugar",
     "urgency": "routine",
     "sample_number": "S-1011",
-    "result": "Fictional result for demo"
+    "result": "Within normal range"
    },
    "steps": [
     {
@@ -784,9 +784,9 @@
    "file_number": "F-0012",
    "phone": "0700 000 012",
    "checked_in_minutes_ago": 32,
-   "reason_for_visit": "Check-up (fictional)",
+   "reason_for_visit": "Check-up",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -842,9 +842,9 @@
    "file_number": "F-0013",
    "phone": "0700 000 013",
    "checked_in_minutes_ago": 17,
-   "reason_for_visit": "Cough (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Cough",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -904,9 +904,9 @@
    "file_number": "F-0014",
    "phone": "0700 000 014",
    "checked_in_minutes_ago": 13,
-   "reason_for_visit": "Headache (fictional)",
+   "reason_for_visit": "Headache",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -966,9 +966,9 @@
    "file_number": "F-0015",
    "phone": "0700 000 015",
    "checked_in_minutes_ago": 21,
-   "reason_for_visit": "Check-up (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Check-up",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Blood sugar",
     "urgency": "routine",
@@ -1037,14 +1037,14 @@
    "file_number": "F-0016",
    "phone": "0700 000 016",
    "checked_in_minutes_ago": 37,
-   "reason_for_visit": "Cough (fictional)",
+   "reason_for_visit": "Cough",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Blood sugar",
     "urgency": "routine",
     "sample_number": "S-1016",
-    "result": "Fictional result for demo"
+    "result": "Within normal range"
    },
    "steps": [
     {
@@ -1115,9 +1115,9 @@
    "file_number": "F-0017",
    "phone": "0700 000 017",
    "checked_in_minutes_ago": 14,
-   "reason_for_visit": "Check-up (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Check-up",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Full blood count",
     "urgency": "routine",
@@ -1186,9 +1186,9 @@
    "file_number": "F-0018",
    "phone": "0700 000 018",
    "checked_in_minutes_ago": 40,
-   "reason_for_visit": "Stomach pain (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Stomach pain",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Malaria test",
     "urgency": "routine",
@@ -1257,9 +1257,9 @@
    "file_number": "F-0019",
    "phone": "0700 000 019",
    "checked_in_minutes_ago": 15,
-   "reason_for_visit": "Check-up (fictional)",
+   "reason_for_visit": "Check-up",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Blood sugar",
     "urgency": "routine",
@@ -1328,14 +1328,14 @@
    "file_number": "F-0020",
    "phone": "0700 000 020",
    "checked_in_minutes_ago": 97,
-   "reason_for_visit": "Fever (fictional)",
+   "reason_for_visit": "Fever",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Full blood count",
     "urgency": "routine",
     "sample_number": "S-1020",
-    "result": "Fictional result for demo"
+    "result": "Within normal range"
    },
    "steps": [
     {
@@ -1420,9 +1420,9 @@
    "file_number": "F-0021",
    "phone": "0700 000 021",
    "checked_in_minutes_ago": 31,
-   "reason_for_visit": "Cough (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Cough",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Full blood count",
     "urgency": "urgent",
@@ -1495,9 +1495,9 @@
    "file_number": "F-0022",
    "phone": "0700 000 022",
    "checked_in_minutes_ago": 37,
-   "reason_for_visit": "Fever (fictional)",
+   "reason_for_visit": "Fever",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Full blood count",
     "urgency": "routine",
@@ -1570,9 +1570,9 @@
    "file_number": "F-0023",
    "phone": "0700 000 023",
    "checked_in_minutes_ago": 36,
-   "reason_for_visit": "Headache (fictional)",
+   "reason_for_visit": "Headache",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Malaria test",
     "urgency": "routine",
@@ -1645,9 +1645,9 @@
    "file_number": "F-0024",
    "phone": "0700 000 024",
    "checked_in_minutes_ago": 11,
-   "reason_for_visit": "Cough (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Cough",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -1707,9 +1707,9 @@
    "file_number": "F-0025",
    "phone": "0700 000 025",
    "checked_in_minutes_ago": 60,
-   "reason_for_visit": "Cough (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Cough",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Malaria test",
     "urgency": "routine",
@@ -1786,9 +1786,9 @@
    "file_number": "F-0026",
    "phone": "0700 000 026",
    "checked_in_minutes_ago": 56,
-   "reason_for_visit": "Cough (fictional)",
+   "reason_for_visit": "Cough",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -1853,9 +1853,9 @@
    "file_number": "F-0027",
    "phone": "0700 000 027",
    "checked_in_minutes_ago": 59,
-   "reason_for_visit": "Cough (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Cough",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Malaria test",
     "urgency": "routine",
@@ -1932,14 +1932,14 @@
    "file_number": "F-0028",
    "phone": "0700 000 028",
    "checked_in_minutes_ago": 68,
-   "reason_for_visit": "Cough (fictional)",
+   "reason_for_visit": "Cough",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Blood sugar",
     "urgency": "urgent",
     "sample_number": "S-1028",
-    "result": "Fictional result for demo"
+    "result": "Within normal range"
    },
    "steps": [
     {
@@ -2015,9 +2015,9 @@
    "file_number": "F-0029",
    "phone": "0700 000 029",
    "checked_in_minutes_ago": 35,
-   "reason_for_visit": "Fever (fictional)",
-   "allergies": "Penicillin (fictional)",
-   "doctor_notes": "Fictional note for demo.",
+   "reason_for_visit": "Fever",
+   "allergies": "Penicillin",
+   "doctor_notes": "Review once results are ready.",
    "test": null,
    "steps": [
     {
@@ -2082,14 +2082,14 @@
    "file_number": "F-0030",
    "phone": "0700 000 030",
    "checked_in_minutes_ago": 66,
-   "reason_for_visit": "Check-up (fictional)",
+   "reason_for_visit": "Check-up",
    "allergies": "None recorded",
-   "doctor_notes": "Fictional note for demo.",
+   "doctor_notes": "Review once results are ready.",
    "test": {
     "name": "Full blood count",
     "urgency": "routine",
     "sample_number": "S-1030",
-    "result": "Fictional result for demo"
+    "result": "Within normal range"
    },
    "steps": [
     {

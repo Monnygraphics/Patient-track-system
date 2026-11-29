@@ -1,6 +1,17 @@
-import { useState } from 'react'
-import { ArrowLeft, MessageCircle } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, Check, CircleCheck, MessageCircle } from 'lucide-react'
 import { call, day, stateOf, time, usePoll } from '../api.js'
+import Ring from '../Ring.jsx'
+
+// Short confirmation after an action.
+function done(path, method) {
+  if (path.endsWith('/messages')) return 'Notification sent'
+  if (path.endsWith('/reply')) return 'Reply sent'
+  if (path.endsWith('/complete')) return 'Step marked done'
+  if (path.endsWith('/not-needed')) return 'Test steps skipped'
+  if (path.endsWith('/approve')) return 'Summary approved'
+  return method === 'PUT' ? 'Draft saved' : 'Done'
+}
 import { Similar } from './Search.jsx'
 import Tracker from './Tracker.jsx'
 import Messages from './Messages.jsx'
@@ -10,6 +21,13 @@ export default function Profile({ id, role, staff, settings, back }) {
   const { data: p, error, reload } = usePoll(role, `/patients/${id}`)
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
+  const [toast, setToast] = useState('')
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(''), 2600)
+    return () => clearTimeout(timer)
+  }, [toast])
 
   if (!p) return <p className="center">{error || 'Loading...'} <button onClick={back}>Back to search</button></p>
 
@@ -21,6 +39,7 @@ export default function Profile({ id, role, staff, settings, back }) {
     setProblem('')
     try {
       await call(role, path, method, body)
+      setToast(done(path, method))
       return true
     } catch (e) {
       setProblem(e.message)
@@ -35,16 +54,18 @@ export default function Profile({ id, role, staff, settings, back }) {
     <section className="profile">
       <button className="link" onClick={back}><ArrowLeft size={18} aria-hidden="true" />New search</button>
       <div className={'identity ' + state.id}>
-        <div>
+        <Ring size={92} tone={state.id} value={current ? (current.actual_minutes || 0) / current.expected_minutes : 1}>
+          {current ? <><b>{current.actual_minutes ?? '-'}</b><small>min</small></> : <Check size={34} aria-hidden="true" />}
+        </Ring>
+        <div className="who-is">
+          <span className="pill glass">{state.label}</span>
           <h1>{p.full_name}</h1>
-          <p className="muted">{p.age} years · Born {day(p.date_of_birth)} · {p.file_number}{p.phone && ` · ${p.phone}`} · Checked in {time(p.checked_in_at)}</p>
+          <p className="stage">{current ? `${current.label} · expected ${current.expected_minutes} min` : 'All steps finished'}</p>
         </div>
-        <div className="current-step">
-          <span className="muted">{current ? 'Now' : 'Status'}</span>
-          <strong>{current ? current.label : 'All steps finished'}</strong>
-          {current && current.actual_minutes !== null && <span>{current.actual_minutes} of {current.expected_minutes} min</span>}
-        </div>
-        <span className={'pill big-pill ' + state.id}>{state.label}</span>
+        <p className="facts">
+          <span>{p.file_number}</span><span>{p.age} years</span><span>Born {day(p.date_of_birth)}</span>
+          {p.phone && <span>{p.phone}</span>}<span>In at {time(p.checked_in_at)}</span>
+        </p>
       </div>
       <Similar list={p.similar_names} />
       {p.say && (
@@ -53,6 +74,7 @@ export default function Profile({ id, role, staff, settings, back }) {
           <div><span>Say to the patient</span><p>{p.say}</p></div>
         </div>
       )}
+      {toast && <p className="toast" role="status"><CircleCheck size={20} aria-hidden="true" />{toast}</p>}
       {(error || problem) && <p className="error" role="alert">{problem || error}</p>}
 
       <div className="columns">

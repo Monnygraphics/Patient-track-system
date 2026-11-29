@@ -67,7 +67,7 @@ for pid in range(1, 31):
         test = {"name": random.choice(["Full blood count", "Urine test", "Malaria test", "Blood sugar"]),
                 "urgency": "urgent" if pid % 7 == 0 else "routine",
                 "sample_number": f"S-{1000 + pid}" if "done" in status[3:5] else None,
-                "result": "Fictional result for demo" if status[5] == "done" else None}
+                "result": "Within normal range" if status[5] == "done" else None}
     steps = []
     for i, key in enumerate(KEYS):
         s = {"key": key, "status": status[i]}
@@ -85,9 +85,9 @@ for pid in range(1, 31):
         "id": pid, "full_name": NAMES[pid - 1], "date_of_birth": dob.isoformat(),
         "file_number": f"F-{pid:04d}", "phone": f"0700 000 {pid:03d}",
         "checked_in_minutes_ago": started[0],
-        "reason_for_visit": random.choice(["Fever", "Cough", "Headache", "Check-up", "Stomach pain"]) + " (fictional)",
-        "allergies": random.choice(["None recorded", "None recorded", "Penicillin (fictional)"]),
-        "doctor_notes": "Fictional note for demo.", "test": test, "steps": steps, "summary": summary})
+        "reason_for_visit": random.choice(["Fever", "Cough", "Headache", "Check-up", "Stomach pain"]),
+        "allergies": random.choice(["None recorded", "None recorded", "Penicillin"]),
+        "doctor_notes": "Review once results are ready.", "test": test, "steps": steps, "summary": summary})
 
 out = pathlib.Path(__file__).with_name("patients.json")
 out.write_text(json.dumps({"patients": patients}, indent=1), encoding="utf-8")

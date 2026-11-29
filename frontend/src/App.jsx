@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ConciergeBell, FlaskConical, Stethoscope, Syringe } from 'lucide-react'
+import { ConciergeBell, FlaskConical, Plus, Stethoscope, Syringe, UserRound } from 'lucide-react'
 import { call } from './api.js'
 import Search from './reception/Search.jsx'
 import Board from './reception/Board.jsx'
@@ -29,39 +29,37 @@ export default function App() {
   if (!settings) return <p className="center">{error || 'Loading...'}</p>
 
   const open = (id) => { setPicked(null); setPatient(id); window.scrollTo(0, 0) }
-  const switchRole = (next) => { setRole(next); setPatient(null); setPicked(null) }
+  const switchRole = (next) => { setRole(next); setPatient(null); setPicked(null); window.scrollTo(0, 0) }
 
   return (
-    <>
-      <header>
-        <button className="brand" onClick={() => open(null)}>
-          <span className="bar" aria-hidden="true" />
-          <span><strong>{settings.name}</strong><span>{settings.system_name} <em className="tag">Demo</em></span></span>
+    <div className="shell">
+      <aside className="rail">
+        <button className="brand" onClick={() => open(null)} title={settings.name}>
+          <span className="mark" aria-hidden="true"><Plus size={24} strokeWidth={3.5} /></span>
+          <span><strong>{settings.short_name}</strong><span>{settings.system_name}</span></span>
         </button>
-        <nav aria-label="Demo view">
+        <nav aria-label="View">
           {Object.entries(ROLES).map(([id, [label, Icon]]) => (
-            <button key={id} aria-pressed={role === id} onClick={() => switchRole(id)}><Icon size={18} aria-hidden="true" />{label}</button>
+            <button key={id} aria-pressed={role === id} onClick={() => switchRole(id)}><Icon size={22} aria-hidden="true" /><span>{label}</span></button>
           ))}
         </nav>
-        <label className="staff"><span>Staff name</span>
-          <input value={names[role]} maxLength={60} onChange={(e) => setNames({ ...names, [role]: e.target.value })} />
+        <label className="staff">
+          <UserRound size={18} aria-hidden="true" />
+          <input aria-label="Staff name" value={names[role]} maxLength={60} onChange={(e) => setNames({ ...names, [role]: e.target.value })} />
         </label>
-      </header>
+        <p className="place">{settings.address}<br />{settings.hours}</p>
+      </aside>
       <main>
         <Inbox role={role} staff={staff} settings={settings} open={open} />
         {patient
           ? <Profile key={role + patient} id={patient} role={role} staff={staff} settings={settings} back={() => open(null)} />
           : (
             <div className="home">
-              <Search key={role} role={role} open={open} picked={picked} />
-              <Board role={role} pick={(row) => setPicked({ ...row, at: Date.now() })} />
+              <Search key={role} role={role} staff={staff} open={open} picked={picked} />
+              <Board key={'board' + role} role={role} pick={(row) => setPicked({ ...row, at: Date.now() })} />
             </div>
           )}
       </main>
-      <footer>
-        <p>{settings.banner}</p>
-        <p>{settings.address} · {settings.hours}</p>
-      </footer>
-    </>
+    </div>
   )
 }

@@ -1,8 +1,8 @@
 import { Check, ClipboardList, FileCheck, FlaskConical, Stethoscope, Syringe, TestTube, UserRound } from 'lucide-react'
 import { stateOf } from '../api.js'
 
-// Positions on the demo floor plan: x in percent, y in pixels. One per step, in order.
-const SPOTS = [[9, 200], [9, 82], [33, 82], [33, 200], [62, 200], [90, 200], [90, 82], [62, 82]]
+// Positions on the floor plan: x in percent, y in pixels. One per step, in order.
+const SPOTS = [[12, 200], [12, 82], [37, 82], [37, 200], [63, 200], [88, 200], [88, 82], [63, 82]]
 const ICONS = [UserRound, Stethoscope, ClipboardList, Syringe, FlaskConical, TestTube, Stethoscope, FileCheck]
 
 export default function Tracker({ patient }) {
@@ -38,7 +38,7 @@ export default function Tracker({ patient }) {
                 <div className={'node ' + state.id + (i === at && found !== -1 ? ' here' : '')} style={{ left: `${x}%`, top: y }}><Icon size={20} aria-hidden="true" /></div>
                 <div className={'stop ' + state.id} style={{ left: `${x}%`, top: y < 140 ? y - 74 : y + 32 }}>
                   <strong>{s.label}</strong>
-                  <span>{s.room.replace(' (demo)', '')}</span>
+                  <span>{s.room}</span>
                 </div>
               </div>
             )
@@ -57,14 +57,14 @@ export default function Tracker({ patient }) {
               <span className="dot"><Icon size={18} aria-hidden="true" /></span>
               <span className="what">
                 <strong>{s.label}</strong>
-                <span>{s.room.replace(' (demo)', '')} · {s.actual_minutes === null ? `Expected ${s.expected_minutes} min` : `${s.actual_minutes} of ${s.expected_minutes} min`}</span>
+                <span>{s.room} · {s.actual_minutes === null ? `Expected ${s.expected_minutes} min` : `${s.actual_minutes} of ${s.expected_minutes} min`}</span>
               </span>
               <span className={'pill ' + state.id}>{state.label}</span>
             </li>
           )
         })}
       </ol>
-      <p className="muted note">Demo floor plan. Position follows the steps staff record, not GPS.</p>
+      <p className="muted note">Position follows the steps staff record.</p>
     </figure>
   )
 }
