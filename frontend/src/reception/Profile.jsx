@@ -39,7 +39,7 @@ export default function Profile({ id, role, staff, settings, back }) {
           <h1>{p.full_name}</h1>
           <p className="muted">{p.age} years · Born {day(p.date_of_birth)} · {p.file_number}{p.phone && ` · ${p.phone}`} · Checked in {time(p.checked_in_at)}</p>
         </div>
-        <div className="now">
+        <div className="current-step">
           <span className="muted">{current ? 'Now' : 'Status'}</span>
           <strong>{current ? current.label : 'All steps finished'}</strong>
           {current && current.actual_minutes !== null && <span>{current.actual_minutes} of {current.expected_minutes} min</span>}
