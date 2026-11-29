@@ -43,7 +43,7 @@ Run `python backend/seed.py` again before a demo or recording. Timers keep runni
 - The map is a made-up floor plan. A patient's position follows the steps staff record. Nothing tracks the patient.
 - Waiting times, room names and the lab extension are demo values. Change them in `hospital.json`.
 - AI drafting is not built. Summaries use templates.
-- `data/supabase-schema.sql` on the `data` branch is not used by this app.
+- `data/supabase-schema.sql` and `data/dummy/` are spare database files. This app does not use them.
 
 ## Is it ready for a hospital?
 
