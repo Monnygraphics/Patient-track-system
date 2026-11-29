@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Search as Lens, TriangleAlert } from 'lucide-react'
+import { TriangleAlert, X } from 'lucide-react'
 import { call, day, time } from '../api.js'
 
 export function Similar({ list }) {
@@ -7,13 +7,8 @@ export function Similar({ list }) {
   return <p className="warn"><TriangleAlert size={18} aria-hidden="true" />Similar name: {list.map((p) => `${p.full_name} (${p.file_number})`).join(', ')}. Check before selecting.</p>
 }
 
-const greeting = () => {
-  const hour = new Date().getHours()
-  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
-}
-
-export default function Search({ role, staff, open, picked }) {
-  const [query, setQuery] = useState('')
+// The search box lives in the top bar. This shows its results and the identity check.
+export default function Search({ role, open, picked, query }) {
   const [results, setResults] = useState(null)
   const [error, setError] = useState('')
   const [checking, setChecking] = useState(null)
@@ -27,31 +22,25 @@ export default function Search({ role, staff, open, picked }) {
       .catch((err) => { setResults(null); setError(err.message); return [] })
   }
 
-  // A row picked on the desk board goes through the same identity check.
+  // A row picked in a list goes through the same identity check.
   useEffect(() => {
     if (!picked) return
-    setQuery(picked.file_number)
     find(picked.file_number).then((list) => list[0] && select(list[0]))
   }, [picked])
 
-  const search = (e) => {
-    e.preventDefault()
-    if (query.trim().length < 2) { setResults(null); setError('Type at least 2 characters.'); return }
-    find(query.trim())
-  }
+  useEffect(() => {
+    if (!query) return
+    if (query.text.length < 2) { setResults(null); setError('Type at least 2 characters.'); return }
+    find(query.text)
+  }, [query])
+
+  if (!error && !results && !checking) return null
 
   return (
-    <section className="search">
-      <div className="hero">
-        <p>{greeting()}, {staff}</p>
-        <h1>Who are you looking for?</h1>
-        <form onSubmit={search}>
-          <div className="field">
-            <Lens size={22} aria-hidden="true" />
-            <input autoFocus={window.innerWidth > 700} enterKeyHint="search" aria-label="Name or file number" placeholder="Name or file number" value={query} onChange={(e) => setQuery(e.target.value)} />
-          </div>
-          <button className="sun">Search</button>
-        </form>
+    <section className="panel search">
+      <div className="panel-head">
+        <h2>Search results</h2>
+        <button className="more" onClick={() => { setResults(null); setError('') }}><X size={16} aria-hidden="true" />Close</button>
       </div>
       {error && <p className="error">{error}</p>}
       {results && !results.length && <p className="card">No patient found. Check the spelling or file number.</p>}

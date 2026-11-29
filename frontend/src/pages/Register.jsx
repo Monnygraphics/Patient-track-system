@@ -39,7 +39,6 @@ export default function Register({ role, staff, open }) {
 
   return (
     <section className="page narrow">
-      <h1>Register a patient</h1>
       <p className="muted">The visit starts at Registered as soon as you save.</p>
       <form className="card" onSubmit={submit}>
         <label>Full name<input required minLength={3} maxLength={80} autoComplete="off" value={form.full_name} onChange={set('full_name')} /></label>

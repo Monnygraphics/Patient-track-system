@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { usePoll } from '../api.js'
-import VisitCard from '../reception/VisitCard.jsx'
+import VisitTable from '../reception/VisitCard.jsx'
 
 const FILTERS = {
   all: ['All', () => true],
@@ -21,7 +21,6 @@ export default function Patients({ role, pick, start }) {
 
   return (
     <section className="page">
-      <h1>Patients</h1>
       <input type="search" aria-label="Filter by file number or initials" placeholder="Filter by file number or initials" value={text} onChange={(e) => setText(e.target.value)} />
       <div className="filters">
         {Object.entries(FILTERS).map(([key, [label, test]]) => (
@@ -30,7 +29,7 @@ export default function Patients({ role, pick, start }) {
       </div>
       {error && <p className="error">{error}</p>}
       {!data && !error && <p className="muted">Loading...</p>}
-      <ul className="queue">{rows.map((r, i) => <VisitCard key={r.id} row={r} index={i} pick={pick} />)}</ul>
+      {rows.length > 0 && <div className="panel"><VisitTable rows={rows} pick={pick} /></div>}
       {data && !rows.length && <p className="card">No patients match.</p>}
     </section>
   )

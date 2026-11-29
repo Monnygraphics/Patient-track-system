@@ -16,7 +16,6 @@ export default function Messages({ role, staff, settings, pick }) {
 
   return (
     <section className="page">
-      <h1>Messages</h1>
       <p className="muted">{role === 'lab' || role === 'doctor' ? 'Messages sent to your team.' : 'Messages sent from your desk and the replies.'}</p>
       <div className="filters">
         <button aria-pressed={!waitingOnly} onClick={() => setWaitingOnly(false)}>All</button>

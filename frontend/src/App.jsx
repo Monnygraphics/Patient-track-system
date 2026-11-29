@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, CircleHelp, Home, Menu, MessageSquare, Plus, Settings as Cog, UserPlus, UserRound, Users } from 'lucide-react'
+import { BarChart3, Bell, CircleHelp, Home, Menu, MessageSquare, Plus, Search as Lens, Settings as Cog, UserPlus, Users } from 'lucide-react'
 import { call, usePoll } from './api.js'
 import Search from './reception/Search.jsx'
-import Board from './reception/Board.jsx'
+import Dashboard from './reception/Board.jsx'
 import Profile from './reception/Profile.jsx'
-import Inbox from './staff/Inbox.jsx'
 import Patients from './pages/Patients.jsx'
 import Register from './pages/Register.jsx'
 import Messages from './pages/Messages.jsx'
@@ -13,6 +12,7 @@ import Settings from './pages/Settings.jsx'
 import Help from './pages/Help.jsx'
 
 export const ROLES = { reception: 'Reception', nurse: 'Nurse', lab: 'Lab', doctor: 'Doctor' }
+const STATIONS = { reception: 'Reception desk', nurse: 'Nursing station', lab: 'Laboratory', doctor: "Doctor's desk" }
 
 // Saved on this device only.
 function useSaved(key, start) {
@@ -44,6 +44,8 @@ export default function App() {
   const [names, setNames] = useSaved('pts-names', { reception: 'Reception A', nurse: 'Nurse A', lab: 'Lab A', doctor: 'Doctor A' })
   const [large, setLarge] = useSaved('pts-large', false)
   const [picked, setPicked] = useState(null)
+  const [text, setText] = useState('')
+  const [query, setQuery] = useState(null)
   const [route, go] = useRoute()
   const staff = (names[role] || '').trim() || ROLES[role]
   const { data: inbox } = usePoll(role, role === 'lab' || role === 'doctor' ? '/messages' : null)
@@ -65,7 +67,8 @@ export default function App() {
     setPicked({ ...row, at: Date.now() })
     go('home')
   }
-  const switchRole = (next) => { setRole(next); setPicked(null); go('home') }
+  const switchRole = (next) => { setRole(next); setPicked(null); setQuery(null); setText(''); go('home') }
+  const search = (e) => { e.preventDefault(); setPicked(null); setQuery({ text: text.trim(), at: Date.now() }); go('home') }
   const setName = (value) => setNames({ ...names, [role]: value })
 
   const links = [
@@ -98,7 +101,6 @@ export default function App() {
   } else if (page === 'more') {
     body = (
       <section className="page">
-        <h1>More</h1>
         {links.filter((l) => l[3] === 'extra').map(([to, label, Icon]) => (
           <button key={to} className="menu-row" onClick={() => go(to)}><Icon size={22} aria-hidden="true" />{label}</button>
         ))}
@@ -106,13 +108,14 @@ export default function App() {
     )
   } else {
     body = (
-      <div className="home">
-        <Inbox role={role} staff={staff} settings={settings} open={(patientId) => pick({ id: patientId, file_number: 'F-' + String(patientId).padStart(4, '0') })} />
-        <Search key={role} role={role} staff={staff} open={open} picked={picked} />
-        <Board key={'board' + role} role={role} pick={pick} completed={() => go('completed')} />
-      </div>
+      <>
+        <Search key={role} role={role} open={open} picked={picked} query={query} />
+        <Dashboard key={'dash' + role} role={role} pick={pick} go={go} />
+      </>
     )
   }
+
+  const title = { patients: 'Patients', completed: 'Completed visits', patient: 'Patient visit', register: 'Register a patient', messages: 'Messages', reports: 'Reports', settings: 'Settings', help: 'Help', more: 'More' }[page] || STATIONS[role]
 
   return (
     <div className="shell">
@@ -121,11 +124,6 @@ export default function App() {
           <span className="mark" aria-hidden="true"><Plus size={24} strokeWidth={3.5} /></span>
           <span><strong>{settings.short_name}</strong><span>{settings.system_name}</span></span>
         </button>
-        <label className="viewer"><span>Viewing as</span>
-          <select aria-label="Viewing as" value={role} onChange={(e) => switchRole(e.target.value)}>
-            {Object.entries(ROLES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </select>
-        </label>
         <nav aria-label="Menu">
           {links.map(([to, label, Icon, kind]) => (
             <button key={to} className={kind || ''} aria-current={section === to || (to === 'more' && ['reports', 'settings', 'help'].includes(section)) ? 'page' : undefined} onClick={() => { setPicked(null); go(to) }}>
@@ -134,10 +132,29 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <p className="staff"><UserRound size={18} aria-hidden="true" />{staff}</p>
         <p className="place">{settings.address}<br />{settings.hours}</p>
       </aside>
-      <main>{body}</main>
+      <div className="stage">
+        <header className="top">
+          <div className="titles"><h1>{title}</h1><span>{settings.name}</span></div>
+          <form className="find" onSubmit={search} role="search">
+            <Lens size={18} aria-hidden="true" />
+            <input enterKeyHint="search" aria-label="Search by name or file number" placeholder="Search name or file number" value={text} onChange={(e) => setText(e.target.value)} />
+          </form>
+          <button className="bell" aria-label={waiting ? `${waiting} messages waiting` : 'Messages'} onClick={() => go('messages')}>
+            <Bell size={20} aria-hidden="true" />{waiting > 0 && <b className="badge">{waiting}</b>}
+          </button>
+          <label className="who">
+            <span className="avatar now" aria-hidden="true">{staff.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+            <span className="meta"><strong>{staff}</strong>
+              <select aria-label="Viewing as" value={role} onChange={(e) => switchRole(e.target.value)}>
+                {Object.entries(ROLES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+            </span>
+          </label>
+        </header>
+        <main>{body}</main>
+      </div>
     </div>
   )
 }
