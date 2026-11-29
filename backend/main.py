@@ -15,7 +15,12 @@ import seed
 from summary import draft_summary
 
 app = FastAPI(title="Patient Track System", docs_url=None, redoc_url=None, openapi_url=None)
-auth.setup()
+try:
+    auth.setup()
+except Exception as problem:  # a shared database that is unreachable must not stop the whole site
+    if not auth.SHARED:
+        raise
+    print("Account setup failed:", type(problem).__name__)
 app.include_router(auth.router)
 
 # Changes made on the Settings page are kept beside the database, not in git.

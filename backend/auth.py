@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 import db
 import rules
+import shared_db
 
 CLINICAL = rules.ROLES                      # reception, nurse, lab, doctor
 ALL_ROLES = ("admin",) + CLINICAL
@@ -32,7 +33,9 @@ WRONG = "Wrong username or password."
 # Online hosting runs several copies of the app, each with its own temporary database.
 # Every copy therefore starts the same accounts from one password set on the host,
 # and the sign in cookie is signed so any copy can check it.
-HOSTED = os.environ.get("PTS_HOSTED") == "1"
+# With a shared database every copy sees the same accounts, so none of that is needed.
+SHARED = bool(shared_db.url())
+HOSTED = os.environ.get("PTS_HOSTED") == "1" and not SHARED
 HOSTED_MINIMUM = 12
 
 
@@ -103,6 +106,10 @@ def path() -> Path:
 
 @contextmanager
 def connect():
+    if SHARED:
+        with shared_db.connect() as shared:
+            yield shared
+        return
     con = sqlite3.connect(path(), timeout=10)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
@@ -158,17 +165,23 @@ def log(con, actor: str, action: str, target: str = "") -> None:
 def create(con, *, username, full_name, role, password, created_by, email="", phone="", department="",
            staff_number="", status="active", must_change=1) -> int:
     number = staff_number or f"GN-{(con.execute('SELECT COALESCE(MAX(id), 0) FROM users').fetchone()[0] + 1):04d}"
-    return db.insert(con, "users", {
+    row = {
         "username": username, "full_name": full_name, "role": role,
         "department": department or DEPARTMENTS[role], "staff_number": number, "email": email, "phone": phone,
         "password_hash": hash_password(password), "status": status, "must_change_password": must_change,
-        "created_at": now(), "created_by": created_by})
+        "created_at": now(), "created_by": created_by}
+    marks = ", ".join("?" for _ in row)
+    return con.execute(f"INSERT INTO users ({', '.join(row)}) VALUES ({marks}) RETURNING id",
+                       list(row.values())).fetchone()[0]
 
 
 def setup() -> None:
     """Make the tables, and on first run the starting accounts."""
+    if SHARED and len(host_password()) < HOSTED_MINIMUM:
+        return  # tables come from data/supabase-auth.sql; accounts need a starting password
     with connect() as con:
-        con.executescript(SCHEMA)
+        if not SHARED:
+            con.executescript(SCHEMA)
         if con.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
             return
         shared = os.environ.get("PTS_DEMO_PASSWORD")
@@ -179,11 +192,11 @@ def setup() -> None:
             password = shared or new_password()
             create(con, username=username, full_name=name, role=role, password=password, created_by="setup",
                    email=f"{username}@example.org", phone=f"0700 000 {900 + number}",
-                   status=status, must_change=0 if HOSTED else must_change)
+                   status=status, must_change=1 if SHARED else 0 if HOSTED else must_change)
             note = " (suspended)" if status == "suspended" else " (must change password)" if must_change else ""
             lines.append(f"{role:<10} {username:<18} {password}{note}")
         log(con, "setup", "Created starting accounts")
-        if not shared and not HOSTED:
+        if not shared and not HOSTED and not SHARED:
             path().with_name("demo-logins.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -234,6 +247,12 @@ def admin(user: dict = Depends(ready)) -> dict:
 
 router = APIRouter(prefix="/api")
 
+INTEGRITY: tuple = (sqlite3.IntegrityError,)
+if SHARED:
+    import psycopg
+
+    INTEGRITY += (psycopg.IntegrityError,)
+
 
 class Login(BaseModel):
     username: str = Field(min_length=1, max_length=60)
@@ -271,7 +290,7 @@ class Reset(BaseModel):
 def login(body: Login, request: Request, response: Response):
     if HOSTED and not hosted_ready():
         raise HTTPException(503, "Sign in is not set up on this server yet.")
-    username = body.username.strip()
+    username = body.username.strip().lower()
     with connect() as con:
         row = con.execute("SELECT * FROM users WHERE username = ?", [username]).fetchone()
         if row and row["locked_until"] and not passed(row["locked_until"]):
@@ -292,8 +311,8 @@ def login(body: Login, request: Request, response: Response):
             raise HTTPException(403, "This account is suspended. Contact your administrator.")
         token = signed_token(row["username"]) if HOSTED else secrets.token_urlsafe(32)
         con.execute("DELETE FROM sessions WHERE expires_at < ?", [now()])
-        db.insert(con, "sessions", {"token_hash": digest(token), "user_id": row["id"], "created_at": now(),
-                                    "expires_at": later(hours=SESSION_HOURS)})
+        con.execute("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
+                    [digest(token), row["id"], now(), later(hours=SESSION_HOURS)])
         con.execute("UPDATE users SET failed_attempts = 0, locked_until = NULL, last_login = ? WHERE id = ?",
                     [now(), row["id"]])
         log(con, row["username"], "Signed in")
@@ -388,7 +407,7 @@ def add_user(body: NewPerson, actor: dict = Depends(admin)):
             uid = create(con, created_by=actor["username"], **data)
             log(con, actor["username"], "Added user", data["username"])
             return public(find(con, uid))
-    except sqlite3.IntegrityError:
+    except INTEGRITY:
         raise HTTPException(409, "That username or staff number is already used.")
 
 
@@ -412,7 +431,7 @@ def edit_user(user_id: int, body: Person, actor: dict = Depends(admin)):
                 con.execute("DELETE FROM sessions WHERE user_id = ?", [user_id])
             log(con, actor["username"], "Edited user", row["username"])
             return public(find(con, user_id))
-    except sqlite3.IntegrityError:
+    except INTEGRITY:
         raise HTTPException(409, "That staff number is already used.")
 
 

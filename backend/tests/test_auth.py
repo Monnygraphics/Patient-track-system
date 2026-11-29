@@ -128,3 +128,12 @@ def test_online_mode_without_a_strong_password_lets_nobody_in(monkeypatch):
     monkeypatch.setattr(auth, "HOSTED", True)
     monkeypatch.setenv("PTS_DEMO_PASSWORD", "short1")
     assert sign_in(USERS["admin"], "short1")[1].status_code == 503
+
+
+def test_shared_database_sql_is_translated():
+    import shared_db
+
+    assert shared_db.translate("BEGIN IMMEDIATE") is None
+    assert shared_db.translate("SELECT * FROM users WHERE username = ?") == "SELECT * FROM users WHERE username = %s"
+    row = shared_db.Row(id=7, role="lab")
+    assert row[0] == 7 and row["role"] == "lab"
