@@ -4,6 +4,8 @@
 
 A hackathon prototype made with Guru Nanak Ramgarhia Sikh Hospital in mind. It is **not** approved by or connected to the hospital. **All data is fictional.**
 
+**[Slides, how-to video and links](docs/LINKS.md)**
+
 ## Online demo
 
 <https://gnh-track.vercel.app>
