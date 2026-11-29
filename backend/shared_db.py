@@ -58,7 +58,13 @@ class Connection:
 def connect():
     import psycopg                        # only needed when a shared database is set
 
-    real = psycopg.connect(url(), connect_timeout=10, prepare_threshold=None)
+    try:
+        real = psycopg.connect(url(), connect_timeout=10, prepare_threshold=None)
+    except psycopg.OperationalError as problem:
+        # The reason only (wrong password, unknown host...). The connection line is never logged.
+        reason = str(problem).replace(os.environ.get("SUPABASE_DB_URL", "") or "-", "[hidden]")
+        print("DB-CONNECT-REASON:", " ".join(reason.split())[-240:])
+        raise
     try:
         yield Connection(real)
         real.commit()
