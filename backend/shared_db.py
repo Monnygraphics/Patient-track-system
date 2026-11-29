@@ -5,10 +5,19 @@ The connection string is a secret: set it on the host, never in the code.
 """
 import os
 from contextlib import contextmanager
+from urllib.parse import quote
+
+
+# This project's transaction pooler. None of this is secret; the password is.
+POOLER = "postgresql://postgres.aofsdervkamxthnjlzmv:{}@aws-0-eu-central-1.pooler.supabase.com:6543/postgres"
 
 
 def url() -> str:
-    return os.environ.get("SUPABASE_DB_URL", "").strip()
+    """SUPABASE_DB_URL may hold the whole connection line, or only the database password."""
+    value = os.environ.get("SUPABASE_DB_URL", "").strip()
+    if not value or "://" in value:
+        return value
+    return POOLER.format(quote(value, safe=""))
 
 
 class Row(dict):

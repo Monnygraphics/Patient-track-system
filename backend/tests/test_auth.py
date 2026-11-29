@@ -137,3 +137,14 @@ def test_shared_database_sql_is_translated():
     assert shared_db.translate("SELECT * FROM users WHERE username = ?") == "SELECT * FROM users WHERE username = %s"
     row = shared_db.Row(id=7, role="lab")
     assert row[0] == 7 and row["role"] == "lab"
+
+
+def test_shared_database_accepts_a_password_or_a_full_line(monkeypatch):
+    import shared_db
+
+    monkeypatch.setenv("SUPABASE_DB_URL", "p@ss word")
+    assert ":p%40ss%20word@" in shared_db.url() and shared_db.url().startswith("postgresql://")
+    monkeypatch.setenv("SUPABASE_DB_URL", "postgresql://someone:x@host:6543/postgres")
+    assert shared_db.url() == "postgresql://someone:x@host:6543/postgres"
+    monkeypatch.delenv("SUPABASE_DB_URL")
+    assert shared_db.url() == ""
