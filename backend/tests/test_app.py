@@ -9,20 +9,60 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 os.environ["PTS_DB"] = str(Path(tempfile.mkdtemp()) / "test.db")
+os.environ["PTS_DEMO_PASSWORD"] = "Test-pass-" + os.urandom(4).hex() + "1"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+import auth  # noqa: E402
 import rules  # noqa: E402
 import seed  # noqa: E402
 from main import app  # noqa: E402
 
-client = TestClient(app)
-BY = {"by": "Tester"}
+PASSWORD = os.environ["PTS_DEMO_PASSWORD"]
+USERS = {"admin": "admin.harleen", "reception": "reception.amina", "nurse": "nurse.joyce",
+         "lab": "lab.peter", "doctor": "doctor.neema"}
+
+
+def sign_in(username, password=PASSWORD):
+    browser = TestClient(app)
+    answer = browser.post("/api/auth/login", json={"username": username, "password": password})
+    return browser, answer
+
+
+class Clients:
+    """Sends each request with the signed in browser of the role named in the test."""
+
+    def __init__(self):
+        self.browsers = {}
+
+    def start(self):
+        self.browsers = {r: sign_in(u)[0] for r, u in USERS.items()}
+        self.browsers["visitor"] = TestClient(app)
+
+    def _send(self, method, url, headers=None, **kw):
+        who = (headers or {}).get("X-Role", "reception")
+        return self.browsers[who].request(method, url, **kw)
+
+    def get(self, url, **kw):
+        return self._send("GET", url, **kw)
+
+    def post(self, url, **kw):
+        return self._send("POST", url, **kw)
+
+    def put(self, url, **kw):
+        return self._send("PUT", url, **kw)
+
+
+client = Clients()
+BY = {}
 
 
 @pytest.fixture(autouse=True)
 def fresh():
     seed.seed()
+    auth.path().unlink(missing_ok=True)
+    auth.setup()
+    client.start()
 
 
 def h(role):
@@ -91,7 +131,7 @@ def test_reception_never_receives_clinical_fields(pid):
 def test_lab_has_no_phone_or_summary_and_unknown_role_is_refused():
     lab = get(1, "lab")
     assert "phone" not in lab and "summary" not in lab and lab["test"]["sample_number"]
-    assert client.get("/api/patients/1", headers=h("visitor")).status_code == 403
+    assert client.get("/api/patients/1", headers=h("visitor")).status_code == 401
     assert client.get("/api/patients/999", headers=h("doctor")).status_code == 404
 
 
@@ -169,7 +209,7 @@ def test_board_orders_delays_first_and_hides_names_and_clinical_detail():
     for word in ("Amina", "Otieno", "full_name", "phone", '"test"', "sample_number", "urgency", "result\":", "allergies", "reason"):
         assert word not in text
     assert data["rows"][0]["initials"] == "A.W.O."
-    assert client.get("/api/board", headers=h("visitor")).status_code == 403
+    assert client.get("/api/board", headers=h("visitor")).status_code == 401
 
 
 def test_say_to_patient_follows_delay_message_and_reply():
@@ -210,7 +250,7 @@ def test_register_patient_then_walk_the_visit():
     post(f"/api/patients/{pid}/steps/sample_taken/complete", "nurse")
     lab = get(pid, "lab")
     assert lab["test"]["name"] == "Urine test" and lab["test"]["sample_number"] == "S-1031"
-    assert "test" not in get(pid) and get(pid)["steps"][0]["by"] == "Tester"
+    assert "test" not in get(pid) and get(pid)["steps"][0]["by"] == "Amina Njeri Hassan"
 
 
 def test_register_warns_about_similar_names_and_bad_input():
@@ -232,7 +272,8 @@ def test_lists_reports_history_and_reset():
     post(f"/api/messages/{mid}/reply", "lab", {"by": "L", "reply": "Ready soon"})
     assert len(client.get("/api/messages?history=true", headers=h("lab")).json()) == 1
     post("/api/patients", "reception", NEW)
-    assert post("/api/reset", "reception").json() == {"patients": 30}
+    assert post("/api/reset", "reception").status_code == 403
+    assert post("/api/reset", "admin").json() == {"patients": 30}
 
 
 def test_settings_change_delay_rule_and_are_validated():
@@ -241,9 +282,9 @@ def test_settings_change_delay_rule_and_are_validated():
             "quick_messages": before["quick_messages"]}
     slow = json.loads(json.dumps(keep))
     slow["steps"][4]["expected_minutes"] = 120
-    assert client.put("/api/settings", headers=h("reception"), json=slow).status_code == 200
+    assert client.put("/api/settings", headers=h("admin"), json=slow).status_code == 200
     assert not step(get(1), "in_lab")["delayed"]
     slow["steps"][4]["expected_minutes"] = 0
-    assert client.put("/api/settings", headers=h("reception"), json=slow).status_code == 422
-    client.put("/api/settings", headers=h("reception"), json=keep)
+    assert client.put("/api/settings", headers=h("admin"), json=slow).status_code == 422
+    client.put("/api/settings", headers=h("admin"), json=keep)
     assert step(get(1), "in_lab")["delayed"]

@@ -13,3 +13,6 @@ __pycache__/
 .vercel
 .env*
 backend/settings.local.json
+backend/users.db
+backend/demo-logins.txt
+demo-logins.txt

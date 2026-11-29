@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { call } from '../api.js'
 
-export default function Settings({ role, name, setName, large, setLarge, settings, saved }) {
+export default function Settings({ role, settings, saved }) {
   const [steps, setSteps] = useState(() => settings.steps.map((s) => ({ ...s })))
   const [messages, setMessages] = useState(settings.quick_messages.join('\n'))
   const [note, setNote] = useState('')
@@ -41,11 +41,6 @@ export default function Settings({ role, name, setName, large, setLarge, setting
     <section className="page narrow">
       {note && <p className="reply" role="status">{note}</p>}
       {problem && <p className="error" role="alert">{problem}</p>}
-      <article className="card">
-        <h2>This device</h2>
-        <label>Your name<input maxLength={60} value={name} onChange={(e) => setName(e.target.value)} /></label>
-        <label className="check"><input type="checkbox" checked={large} onChange={(e) => setLarge(e.target.checked)} />Larger text</label>
-      </article>
       <form className="card" onSubmit={save}>
         <h2>Visit steps</h2>
         <p className="muted">A step is marked Delayed when it runs past its expected minutes.</p>

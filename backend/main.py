@@ -4,16 +4,19 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+import auth
 import db
 import rules
 import seed
 from summary import draft_summary
 
-app = FastAPI(title="Patient Track System")
+app = FastAPI(title="Patient Track System", docs_url=None, redoc_url=None, openapi_url=None)
+auth.setup()
+app.include_router(auth.router)
 
 # Changes made on the Settings page are kept beside the database, not in git.
 SAVED = db.path().with_name("settings.local.json")
@@ -21,10 +24,28 @@ if SAVED.exists():
     rules.apply_settings(json.loads(SAVED.read_text(encoding="utf-8")))
 
 
-def role(x_role: str = Header("")) -> str:
-    if x_role not in rules.ROLES:
-        raise HTTPException(403, "Your role cannot do this step.")
-    return x_role
+class Role(str):
+    """The signed in person's role. Their name goes on everything they record."""
+    name = ""
+    user = ""
+
+
+def role(user: dict = Depends(auth.ready)) -> Role:
+    """Patient information is for clinical roles only. The browser cannot choose its role."""
+    if user["role"] not in rules.ROLES:
+        raise HTTPException(403, "Administrators do not have access to patient information.")
+    r = Role(user["role"])
+    r.name, r.user = user["full_name"], user["username"]
+    return r
+
+
+# The steps each team may list. Reception and doctors see every visit.
+QUEUES = {"nurse": ("sample_taken",), "lab": ("sample_taken", "in_lab", "result_ready")}
+
+
+def may_open(r: str, record: dict) -> bool:
+    """The laboratory only opens visits that involve a test."""
+    return r != "lab" or bool(record["test"]) or rules.current_step(record["steps"]) in QUEUES["lab"]
 
 
 def allow(current: str, *roles: str) -> None:
@@ -40,7 +61,10 @@ def load(con, patient_id: int) -> dict:
 
 
 def profile(con, r: str, patient_id: int) -> dict:
-    return rules.view_profile(r, load(con, patient_id), db.all_patient_names(con))
+    record = load(con, patient_id)
+    if not may_open(r, record):
+        raise HTTPException(403, "This visit is not part of your work.")
+    return rules.view_profile(r, record, db.all_patient_names(con))
 
 
 def stamp() -> str:
@@ -56,7 +80,7 @@ def start_next(con, patient_id: int) -> None:
 
 
 class By(BaseModel):
-    by: str = Field(min_length=1, max_length=60)
+    by: str = Field("", max_length=60)  # ignored: the signed in name is recorded
 
 
 class Complete(By):
@@ -112,7 +136,7 @@ def settings():
 
 
 @app.put("/api/settings")
-def change_settings(body: SettingsIn, r: str = Depends(role)):
+def change_settings(body: SettingsIn, _: dict = Depends(auth.admin)):
     messages = [m.strip()[:200] for m in body.quick_messages if m.strip()]
     if not messages:
         raise HTTPException(422, "Keep at least one quick message.")
@@ -123,7 +147,7 @@ def change_settings(body: SettingsIn, r: str = Depends(role)):
 
 
 @app.post("/api/reset")
-def reset(r: str = Depends(role)):
+def reset(_: dict = Depends(auth.admin)):
     """Reload the starting patients, with fresh timers."""
     return {"patients": seed.seed()}
 
@@ -173,7 +197,9 @@ def board(everyone: bool = False, r: str = Depends(role)):
     """Who needs attention. Longest overrun first."""
     order = ("delayed", "missing", "summary", "on_time", "complete")
     with db.connect() as con:
-        rows = [rules.board_row(db.get_patient(con, i)) for i, _ in db.all_patient_names(con)]
+        records = [db.get_patient(con, i) for i, _ in db.all_patient_names(con)]
+    rows = [rules.board_row(x) for x in records
+            if r not in QUEUES or rules.current_step(x["steps"]) in QUEUES[r] or (r == "lab" and x["test"])]
     over = lambda x: (x["actual_minutes"] or 0) - (x["expected_minutes"] or 0)
     rows.sort(key=lambda x: (order.index(x["group"]), -over(x)))
     return {"counts": {g: sum(x["group"] == g for x in rows) for g in order},
@@ -193,7 +219,7 @@ def search(q: str = "", r: str = Depends(role)):
             "checked_in_at": p["checked_in_at"],
             "similar_names": [{"id": i, "full_name": names[i], "file_number": f"F-{i:04d}"}
                               for i in rules.similar_ids(p["id"], p["full_name"], everyone)],
-        } for p in db.search_patients(con, q)]
+        } for p in db.search_patients(con, q) if may_open(r, db.get_patient(con, p["id"]))]
 
 
 @app.get("/api/patients/{patient_id}")
@@ -217,7 +243,7 @@ def complete(patient_id: int, key: str, body: Complete, r: str = Depends(role)):
         if key == "summary_approved":
             raise HTTPException(409, "Approve the summary to finish this step.")
         db.save_step(con, patient_id, key, status="done", finished_at=stamp(),
-                     started_at=steps[key]["started_at"] or stamp(), by=body.by, role=r)
+                     started_at=steps[key]["started_at"] or stamp(), by=r.name, role=r)
         if key == "test_ordered" and body.test_name and body.test_name.strip():
             con.execute("INSERT OR IGNORE INTO tests (patient_id, name, urgency) VALUES (?, ?, ?)",
                         [patient_id, body.test_name.strip(), body.urgency])
@@ -239,7 +265,7 @@ def not_needed(patient_id: int, key: str, body: By, r: str = Depends(role)):
             raise HTTPException(409, "No test needed can only be chosen at Lab test ordered.")
         for k in tests:
             db.save_step(con, patient_id, k, status="not_needed", started_at=None, finished_at=None,
-                         by=body.by, role=r)
+                         by=r.name, role=r)
         start_next(con, patient_id)
         return profile(con, r, patient_id)
 
@@ -253,7 +279,7 @@ def send_message(patient_id: int, body: Message, r: str = Depends(role)):
         if not to_role:
             raise HTTPException(409, "There is nobody to notify for this step.")
         db.insert(con, "messages", {"patient_id": patient_id, "step": step, "to_role": to_role,
-                                    "note": body.note.strip(), "by": body.by, "from_role": r, "at": stamp()})
+                                    "note": body.note.strip(), "by": r.name, "from_role": r, "at": stamp()})
         return profile(con, r, patient_id)
 
 
@@ -271,7 +297,7 @@ def reply(message_id: int, body: Reply, r: str = Depends(role)):
         if row["reply"]:
             raise HTTPException(409, "Someone already replied.")
         con.execute("UPDATE messages SET reply = ?, replied_by = ?, replied_at = ? WHERE id = ?",
-                    [body.reply, body.by, stamp(), message_id])
+                    [body.reply, r.name, stamp(), message_id])
         return {"ok": True}
 
 
@@ -334,9 +360,9 @@ def approve(patient_id: int, body: By, r: str = Depends(role)):
         d = {f: (summary["draft"] or {}).get(f, "").strip() for f in rules.SUMMARY_FIELDS}
         if not d["next_step"] or not d["tell_patient"]:
             raise HTTPException(409, "Fill in what happens next and what to tell the patient, then save.")
-        db.save_summary(con, patient_id, status="approved", approved_by=body.by, approved_at=stamp(), **d)
+        db.save_summary(con, patient_id, status="approved", approved_by=r.name, approved_at=stamp(), **d)
         db.save_step(con, patient_id, "summary_approved", status="done", finished_at=stamp(),
-                     started_at=steps["summary_approved"]["started_at"] or stamp(), by=body.by, role=r)
+                     started_at=steps["summary_approved"]["started_at"] or stamp(), by=r.name, role=r)
         return profile(con, r, patient_id)
 
 

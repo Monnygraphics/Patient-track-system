@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Bell, CircleHelp, Home, Menu, MessageSquare, Plus, Search as Lens, Settings as Cog, UserPlus, Users } from 'lucide-react'
+import { BarChart3, Bell, CircleHelp, Home, Menu, MessageSquare, Plus, Search as Lens, Settings as Cog, UserPlus, Users, History, LogOut, ShieldCheck, UserCog } from 'lucide-react'
 import { call, usePoll } from './api.js'
 import Search from './reception/Search.jsx'
 import Dashboard from './reception/Board.jsx'
@@ -10,9 +10,12 @@ import Messages from './pages/Messages.jsx'
 import Reports from './pages/Reports.jsx'
 import Settings from './pages/Settings.jsx'
 import Help from './pages/Help.jsx'
+import Account from './pages/Account.jsx'
+import AdminUsers from './admin/Users.jsx'
+import Activity from './admin/Activity.jsx'
 
-export const ROLES = { reception: 'Reception', nurse: 'Nurse', lab: 'Lab', doctor: 'Doctor' }
-const STATIONS = { reception: 'Reception desk', nurse: 'Nursing station', lab: 'Laboratory', doctor: "Doctor's desk" }
+export const ROLES = { admin: 'Administrator', reception: 'Reception', nurse: 'Nurse', lab: 'Lab', doctor: 'Doctor' }
+const STATIONS = { admin: 'User management', reception: 'Reception desk', nurse: 'Nursing station', lab: 'Laboratory', doctor: "Doctor's desk" }
 
 // Saved on this device only.
 function useSaved(key, start) {
@@ -37,22 +40,22 @@ function useRoute() {
   return [route, (next) => { window.location.hash = '/' + next }]
 }
 
-export default function App() {
+export default function App({ user, signOut }) {
   const [settings, setSettings] = useState(null)
   const [error, setError] = useState('')
-  const [role, setRole] = useSaved('pts-role', 'reception')
-  const [names, setNames] = useSaved('pts-names', { reception: 'Reception A', nurse: 'Nurse A', lab: 'Lab A', doctor: 'Doctor A' })
+  const role = user.role
+  const isAdmin = role === 'admin'
   const [large, setLarge] = useSaved('pts-large', false)
   const [picked, setPicked] = useState(null)
   const [text, setText] = useState('')
   const [query, setQuery] = useState(null)
   const [route, go] = useRoute()
-  const staff = (names[role] || '').trim() || ROLES[role]
+  const staff = user.full_name
   const { data: inbox } = usePoll(role, role === 'lab' || role === 'doctor' ? '/messages' : null)
   const waiting = inbox?.length || 0
 
   useEffect(() => {
-    call('reception', '/settings').then(setSettings).catch((e) => setError(e.message))
+    call('', '/settings').then(setSettings).catch((e) => setError(e.message))
   }, [])
   useEffect(() => { document.documentElement.classList.toggle('large', large) }, [large])
 
@@ -67,24 +70,33 @@ export default function App() {
     setPicked({ ...row, at: Date.now() })
     go('home')
   }
-  const switchRole = (next) => { setRole(next); setPicked(null); setQuery(null); setText(''); go('home') }
   const search = (e) => { e.preventDefault(); setPicked(null); setQuery({ text: text.trim(), at: Date.now() }); go('home') }
-  const setName = (value) => setNames({ ...names, [role]: value })
 
-  const links = [
+  const links = isAdmin ? [
+    ['home', 'Users', UserCog],
+    ['activity', 'Activity', History],
+    ['settings', 'Settings', Cog],
+    ['account', 'Account', ShieldCheck],
+  ] : [
     ['home', 'Home', Home],
     ['patients', 'Patients', Users],
     ...(verify ? [['register', 'Register', UserPlus]] : []),
     ['messages', 'Messages', MessageSquare],
     ['reports', 'Reports', BarChart3, 'extra'],
-    ['settings', 'Settings', Cog, 'extra'],
+    ['account', 'Account', ShieldCheck, 'extra'],
     ['help', 'Help', CircleHelp, 'extra'],
     ['more', 'More', Menu, 'phone-only'],
   ]
   const section = page === 'completed' || page === 'patient' ? 'patients' : page
 
   let body
-  if (page === 'patient' && Number(id)) {
+  if (page === 'account') {
+    body = <Account user={user} large={large} setLarge={setLarge} signOut={signOut} />
+  } else if (isAdmin) {
+    body = page === 'activity' ? <Activity />
+      : page === 'settings' ? <Settings role={role} settings={settings} saved={setSettings} />
+      : <AdminUsers me={user} />
+  } else if (page === 'patient' && Number(id)) {
     body = <Profile key={role + id} id={Number(id)} role={role} staff={staff} settings={settings} back={() => go('home')} />
   } else if (page === 'patients' || page === 'completed') {
     body = <Patients key={page + role} role={role} pick={pick} start={page === 'completed' ? 'complete' : 'all'} />
@@ -94,8 +106,6 @@ export default function App() {
     body = <Messages key={role} role={role} staff={staff} settings={settings} pick={pick} />
   } else if (page === 'reports') {
     body = <Reports role={role} />
-  } else if (page === 'settings') {
-    body = <Settings role={role} name={names[role]} setName={setName} large={large} setLarge={setLarge} settings={settings} saved={setSettings} />
   } else if (page === 'help') {
     body = <Help settings={settings} />
   } else if (page === 'more') {
@@ -115,7 +125,7 @@ export default function App() {
     )
   }
 
-  const title = { patients: 'Patients', completed: 'Completed visits', patient: 'Patient visit', register: 'Register a patient', messages: 'Messages', reports: 'Reports', settings: 'Settings', help: 'Help', more: 'More' }[page] || STATIONS[role]
+  const title = { patients: 'Patients', completed: 'Completed visits', patient: 'Patient visit', register: 'Register a patient', messages: 'Messages', reports: 'Reports', settings: 'Settings', help: 'Help', more: 'More', account: 'My account', activity: 'Activity' }[page] || STATIONS[role]
 
   return (
     <div className="shell">
@@ -126,7 +136,7 @@ export default function App() {
         </button>
         <nav aria-label="Menu">
           {links.map(([to, label, Icon, kind]) => (
-            <button key={to} className={kind || ''} aria-current={section === to || (to === 'more' && ['reports', 'settings', 'help'].includes(section)) ? 'page' : undefined} onClick={() => { setPicked(null); go(to) }}>
+            <button key={to} className={kind || ''} aria-current={section === to || (to === 'more' && ['reports', 'account', 'help'].includes(section)) ? 'page' : undefined} onClick={() => { setPicked(null); go(to) }}>
               <Icon size={22} aria-hidden="true" /><span>{label}</span>
               {to === 'messages' && waiting > 0 && <b className="badge">{waiting}</b>}
             </button>
@@ -137,21 +147,22 @@ export default function App() {
       <div className="stage">
         <header className="top">
           <div className="titles"><h1>{title}</h1><span>{settings.name}</span></div>
-          <form className="find" onSubmit={search} role="search">
-            <Lens size={18} aria-hidden="true" />
-            <input enterKeyHint="search" aria-label="Search by name or file number" placeholder="Search name or file number" value={text} onChange={(e) => setText(e.target.value)} />
-          </form>
-          <button className="bell" aria-label={waiting ? `${waiting} messages waiting` : 'Messages'} onClick={() => go('messages')}>
-            <Bell size={20} aria-hidden="true" />{waiting > 0 && <b className="badge">{waiting}</b>}
-          </button>
-          <label className="who">
-            <span className="avatar now" aria-hidden="true">{staff.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
-            <span className="meta"><strong>{staff}</strong>
-              <select aria-label="Viewing as" value={role} onChange={(e) => switchRole(e.target.value)}>
-                {Object.entries(ROLES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-              </select>
-            </span>
-          </label>
+          {!isAdmin && <>
+            <form className="find" onSubmit={search} role="search">
+              <Lens size={18} aria-hidden="true" />
+              <input enterKeyHint="search" aria-label="Search by name or file number" placeholder="Search name or file number" value={text} onChange={(e) => setText(e.target.value)} />
+            </form>
+            <button className="bell" aria-label={waiting ? `${waiting} messages waiting` : 'Messages'} onClick={() => go('messages')}>
+              <Bell size={20} aria-hidden="true" />{waiting > 0 && <b className="badge">{waiting}</b>}
+            </button>
+          </>}
+          <div className="who">
+            <button className="me" onClick={() => go('account')} aria-label="My account">
+              <span className="avatar now" aria-hidden="true">{staff.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+              <span className="meta"><strong>{staff}</strong><small>{ROLES[role]}</small></span>
+            </button>
+            <button className="out" onClick={signOut} aria-label="Sign out" title="Sign out"><LogOut size={18} aria-hidden="true" /></button>
+          </div>
         </header>
         <main>{body}</main>
       </div>
