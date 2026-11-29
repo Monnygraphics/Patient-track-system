@@ -1,0 +1,241 @@
+patient_id,key,status,started_at,finished_at,by,role
+1,registered,done,2026-11-29T00:26:54+03:00,2026-11-29T00:28:54+03:00,Reception A,reception
+1,with_doctor,done,2026-11-29T00:28:54+03:00,2026-11-29T00:41:54+03:00,Doctor A,doctor
+1,test_ordered,done,2026-11-29T00:41:54+03:00,2026-11-29T00:44:54+03:00,Doctor A,doctor
+1,sample_taken,done,2026-11-29T00:44:54+03:00,2026-11-29T00:51:54+03:00,Nurse A,nurse
+1,in_lab,in_progress,2026-11-29T00:51:54+03:00,,,
+1,result_ready,pending,,,,
+1,doctor_review,pending,,,,
+1,summary_approved,pending,,,,
+2,registered,in_progress,2026-11-29T01:59:54+03:00,,,
+2,with_doctor,pending,,,,
+2,test_ordered,pending,,,,
+2,sample_taken,pending,,,,
+2,in_lab,pending,,,,
+2,result_ready,pending,,,,
+2,doctor_review,pending,,,,
+2,summary_approved,pending,,,,
+3,registered,done,2026-11-29T00:16:54+03:00,2026-11-29T00:19:54+03:00,Reception A,reception
+3,with_doctor,done,2026-11-29T00:19:54+03:00,2026-11-29T00:27:54+03:00,Doctor A,doctor
+3,test_ordered,done,2026-11-29T00:27:54+03:00,2026-11-29T00:29:54+03:00,Doctor A,doctor
+3,sample_taken,done,2026-11-29T00:29:54+03:00,2026-11-29T00:37:54+03:00,Nurse A,nurse
+3,in_lab,done,2026-11-29T00:37:54+03:00,2026-11-29T01:16:54+03:00,Lab A,lab
+3,result_ready,done,2026-11-29T01:16:54+03:00,2026-11-29T01:18:54+03:00,Lab A,lab
+3,doctor_review,done,2026-11-29T01:18:54+03:00,2026-11-29T01:28:54+03:00,Doctor A,doctor
+3,summary_approved,done,2026-11-29T01:28:54+03:00,2026-11-29T01:30:54+03:00,Doctor A,doctor
+4,registered,in_progress,2026-11-29T02:00:54+03:00,,,
+4,with_doctor,pending,,,,
+4,test_ordered,pending,,,,
+4,sample_taken,pending,,,,
+4,in_lab,pending,,,,
+4,result_ready,pending,,,,
+4,doctor_review,pending,,,,
+4,summary_approved,pending,,,,
+5,registered,done,2026-11-29T01:11:54+03:00,2026-11-29T01:13:54+03:00,Reception A,reception
+5,with_doctor,done,2026-11-29T01:13:54+03:00,2026-11-29T01:22:54+03:00,Doctor A,doctor
+5,test_ordered,done,2026-11-29T01:22:54+03:00,2026-11-29T01:27:54+03:00,Doctor A,doctor
+5,sample_taken,pending,,,,
+5,in_lab,done,2026-11-29T01:27:54+03:00,2026-11-29T01:58:54+03:00,Lab A,lab
+5,result_ready,pending,,,,
+5,doctor_review,pending,,,,
+5,summary_approved,pending,,,,
+6,registered,done,2026-11-29T01:54:54+03:00,2026-11-29T01:58:54+03:00,Reception A,reception
+6,with_doctor,in_progress,2026-11-29T01:58:54+03:00,,,
+6,test_ordered,pending,,,,
+6,sample_taken,pending,,,,
+6,in_lab,pending,,,,
+6,result_ready,pending,,,,
+6,doctor_review,pending,,,,
+6,summary_approved,pending,,,,
+7,registered,done,2026-11-29T01:22:54+03:00,2026-11-29T01:27:54+03:00,Reception A,reception
+7,with_doctor,done,2026-11-29T01:27:54+03:00,2026-11-29T01:41:54+03:00,Doctor A,doctor
+7,test_ordered,done,2026-11-29T01:41:54+03:00,2026-11-29T01:44:54+03:00,Doctor A,doctor
+7,sample_taken,done,2026-11-29T01:44:54+03:00,2026-11-29T01:49:54+03:00,Nurse A,nurse
+7,in_lab,in_progress,2026-11-29T01:49:54+03:00,,,
+7,result_ready,pending,,,,
+7,doctor_review,pending,,,,
+7,summary_approved,pending,,,,
+8,registered,done,2026-11-29T01:53:54+03:00,2026-11-29T01:57:54+03:00,Reception A,reception
+8,with_doctor,in_progress,2026-11-29T01:57:54+03:00,,,
+8,test_ordered,pending,,,,
+8,sample_taken,pending,,,,
+8,in_lab,pending,,,,
+8,result_ready,pending,,,,
+8,doctor_review,pending,,,,
+8,summary_approved,pending,,,,
+9,registered,done,2026-11-29T00:43:54+03:00,2026-11-29T00:45:54+03:00,Reception A,reception
+9,with_doctor,done,2026-11-29T00:45:54+03:00,2026-11-29T00:56:54+03:00,Doctor A,doctor
+9,test_ordered,done,2026-11-29T00:56:54+03:00,2026-11-29T01:01:54+03:00,Doctor A,doctor
+9,sample_taken,done,2026-11-29T01:01:54+03:00,2026-11-29T01:11:54+03:00,Nurse A,nurse
+9,in_lab,done,2026-11-29T01:11:54+03:00,2026-11-29T01:43:54+03:00,Lab A,lab
+9,result_ready,done,2026-11-29T01:43:54+03:00,2026-11-29T01:48:54+03:00,Lab A,lab
+9,doctor_review,done,2026-11-29T01:48:54+03:00,2026-11-29T01:59:54+03:00,Doctor A,doctor
+9,summary_approved,in_progress,2026-11-29T01:59:54+03:00,,,
+10,registered,done,2026-11-29T01:54:54+03:00,2026-11-29T01:59:54+03:00,Reception A,reception
+10,with_doctor,in_progress,2026-11-29T01:59:54+03:00,,,
+10,test_ordered,pending,,,,
+10,sample_taken,pending,,,,
+10,in_lab,pending,,,,
+10,result_ready,pending,,,,
+10,doctor_review,pending,,,,
+10,summary_approved,pending,,,,
+11,registered,done,2026-11-29T00:13:54+03:00,2026-11-29T00:17:54+03:00,Reception A,reception
+11,with_doctor,done,2026-11-29T00:17:54+03:00,2026-11-29T00:25:54+03:00,Doctor A,doctor
+11,test_ordered,done,2026-11-29T00:25:54+03:00,2026-11-29T00:27:54+03:00,Doctor A,doctor
+11,sample_taken,done,2026-11-29T00:27:54+03:00,2026-11-29T00:35:54+03:00,Nurse A,nurse
+11,in_lab,done,2026-11-29T00:35:54+03:00,2026-11-29T01:15:54+03:00,Lab A,lab
+11,result_ready,done,2026-11-29T01:15:54+03:00,2026-11-29T01:20:54+03:00,Lab A,lab
+11,doctor_review,done,2026-11-29T01:20:54+03:00,2026-11-29T01:32:54+03:00,Doctor A,doctor
+11,summary_approved,done,2026-11-29T01:32:54+03:00,2026-11-29T01:36:54+03:00,Doctor A,doctor
+12,registered,done,2026-11-29T01:28:54+03:00,2026-11-29T01:33:54+03:00,Reception A,reception
+12,with_doctor,in_progress,2026-11-29T01:33:54+03:00,,,
+12,test_ordered,pending,,,,
+12,sample_taken,pending,,,,
+12,in_lab,pending,,,,
+12,result_ready,pending,,,,
+12,doctor_review,pending,,,,
+12,summary_approved,pending,,,,
+13,registered,done,2026-11-29T01:42:54+03:00,2026-11-29T01:46:54+03:00,Reception A,reception
+13,with_doctor,done,2026-11-29T01:46:54+03:00,2026-11-29T02:00:54+03:00,Doctor A,doctor
+13,test_ordered,in_progress,2026-11-29T02:00:54+03:00,,,
+13,sample_taken,pending,,,,
+13,in_lab,pending,,,,
+13,result_ready,pending,,,,
+13,doctor_review,pending,,,,
+13,summary_approved,pending,,,,
+14,registered,done,2026-11-29T01:46:54+03:00,2026-11-29T01:50:54+03:00,Reception A,reception
+14,with_doctor,done,2026-11-29T01:50:54+03:00,2026-11-29T02:00:54+03:00,Doctor A,doctor
+14,test_ordered,in_progress,2026-11-29T02:00:54+03:00,,,
+14,sample_taken,pending,,,,
+14,in_lab,pending,,,,
+14,result_ready,pending,,,,
+14,doctor_review,pending,,,,
+14,summary_approved,pending,,,,
+15,registered,done,2026-11-29T01:43:54+03:00,2026-11-29T01:46:54+03:00,Reception A,reception
+15,with_doctor,done,2026-11-29T01:46:54+03:00,2026-11-29T01:54:54+03:00,Doctor A,doctor
+15,test_ordered,done,2026-11-29T01:54:54+03:00,2026-11-29T01:59:54+03:00,Doctor A,doctor
+15,sample_taken,in_progress,2026-11-29T01:59:54+03:00,,,
+15,in_lab,pending,,,,
+15,result_ready,pending,,,,
+15,doctor_review,pending,,,,
+15,summary_approved,pending,,,,
+16,registered,done,2026-11-29T01:22:54+03:00,2026-11-29T01:27:54+03:00,Reception A,reception
+16,with_doctor,done,2026-11-29T01:27:54+03:00,2026-11-29T01:39:54+03:00,Doctor A,doctor
+16,test_ordered,done,2026-11-29T01:39:54+03:00,2026-11-29T01:44:54+03:00,Doctor A,doctor
+16,sample_taken,done,2026-11-29T01:44:54+03:00,2026-11-29T01:54:54+03:00,Nurse A,nurse
+16,in_lab,pending,,,,
+16,result_ready,done,2026-11-29T01:54:54+03:00,2026-11-29T01:58:54+03:00,Lab A,lab
+16,doctor_review,pending,,,,
+16,summary_approved,pending,,,,
+17,registered,done,2026-11-29T01:45:54+03:00,2026-11-29T01:50:54+03:00,Reception A,reception
+17,with_doctor,done,2026-11-29T01:50:54+03:00,2026-11-29T01:57:54+03:00,Doctor A,doctor
+17,test_ordered,done,2026-11-29T01:57:54+03:00,2026-11-29T02:00:54+03:00,Doctor A,doctor
+17,sample_taken,in_progress,2026-11-29T02:00:54+03:00,,,
+17,in_lab,pending,,,,
+17,result_ready,pending,,,,
+17,doctor_review,pending,,,,
+17,summary_approved,pending,,,,
+18,registered,done,2026-11-29T01:15:54+03:00,2026-11-29T01:19:54+03:00,Reception A,reception
+18,with_doctor,done,2026-11-29T01:19:54+03:00,2026-11-29T01:34:54+03:00,Doctor A,doctor
+18,test_ordered,done,2026-11-29T01:34:54+03:00,2026-11-29T01:39:54+03:00,Doctor A,doctor
+18,sample_taken,in_progress,2026-11-29T01:39:54+03:00,,,
+18,in_lab,pending,,,,
+18,result_ready,pending,,,,
+18,doctor_review,pending,,,,
+18,summary_approved,pending,,,,
+19,registered,done,2026-11-29T01:34:54+03:00,2026-11-29T01:39:54+03:00,Reception A,reception
+19,with_doctor,done,2026-11-29T01:39:54+03:00,2026-11-29T01:54:54+03:00,Doctor A,doctor
+19,test_ordered,done,2026-11-29T01:54:54+03:00,2026-11-29T01:59:54+03:00,Doctor A,doctor
+19,sample_taken,in_progress,2026-11-29T01:59:54+03:00,,,
+19,in_lab,pending,,,,
+19,result_ready,pending,,,,
+19,doctor_review,pending,,,,
+19,summary_approved,pending,,,,
+20,registered,done,2026-11-29T00:41:54+03:00,2026-11-29T00:43:54+03:00,Reception A,reception
+20,with_doctor,done,2026-11-29T00:43:54+03:00,2026-11-29T00:55:54+03:00,Doctor A,doctor
+20,test_ordered,done,2026-11-29T00:55:54+03:00,2026-11-29T00:57:54+03:00,Doctor A,doctor
+20,sample_taken,done,2026-11-29T00:57:54+03:00,2026-11-29T01:03:54+03:00,Nurse A,nurse
+20,in_lab,done,2026-11-29T01:03:54+03:00,2026-11-29T01:39:54+03:00,Lab A,lab
+20,result_ready,done,2026-11-29T01:39:54+03:00,2026-11-29T01:42:54+03:00,Lab A,lab
+20,doctor_review,done,2026-11-29T01:42:54+03:00,2026-11-29T01:50:54+03:00,Doctor A,doctor
+20,summary_approved,done,2026-11-29T01:50:54+03:00,2026-11-29T01:53:54+03:00,Doctor A,doctor
+21,registered,done,2026-11-29T01:36:54+03:00,2026-11-29T01:39:54+03:00,Reception A,reception
+21,with_doctor,done,2026-11-29T01:39:54+03:00,2026-11-29T01:47:54+03:00,Doctor A,doctor
+21,test_ordered,done,2026-11-29T01:47:54+03:00,2026-11-29T01:49:54+03:00,Doctor A,doctor
+21,sample_taken,done,2026-11-29T01:49:54+03:00,2026-11-29T01:56:54+03:00,Nurse A,nurse
+21,in_lab,in_progress,2026-11-29T01:56:54+03:00,,,
+21,result_ready,pending,,,,
+21,doctor_review,pending,,,,
+21,summary_approved,pending,,,,
+22,registered,done,2026-11-29T01:23:54+03:00,2026-11-29T01:28:54+03:00,Reception A,reception
+22,with_doctor,done,2026-11-29T01:28:54+03:00,2026-11-29T01:36:54+03:00,Doctor A,doctor
+22,test_ordered,done,2026-11-29T01:36:54+03:00,2026-11-29T01:38:54+03:00,Doctor A,doctor
+22,sample_taken,done,2026-11-29T01:38:54+03:00,2026-11-29T01:46:54+03:00,Nurse A,nurse
+22,in_lab,in_progress,2026-11-29T01:46:54+03:00,,,
+22,result_ready,pending,,,,
+22,doctor_review,pending,,,,
+22,summary_approved,pending,,,,
+23,registered,done,2026-11-29T01:28:54+03:00,2026-11-29T01:33:54+03:00,Reception A,reception
+23,with_doctor,done,2026-11-29T01:33:54+03:00,2026-11-29T01:44:54+03:00,Doctor A,doctor
+23,test_ordered,done,2026-11-29T01:44:54+03:00,2026-11-29T01:48:54+03:00,Doctor A,doctor
+23,sample_taken,done,2026-11-29T01:48:54+03:00,2026-11-29T01:53:54+03:00,Nurse A,nurse
+23,in_lab,in_progress,2026-11-29T01:53:54+03:00,,,
+23,result_ready,pending,,,,
+23,doctor_review,pending,,,,
+23,summary_approved,pending,,,,
+24,registered,done,2026-11-29T01:48:54+03:00,2026-11-29T01:50:54+03:00,Reception A,reception
+24,with_doctor,done,2026-11-29T01:50:54+03:00,2026-11-29T01:59:54+03:00,Doctor A,doctor
+24,test_ordered,not_needed,,,,
+24,sample_taken,not_needed,,,,
+24,in_lab,not_needed,,,,
+24,result_ready,not_needed,,,,
+24,doctor_review,not_needed,,,,
+24,summary_approved,in_progress,2026-11-29T01:59:54+03:00,,,
+25,registered,done,2026-11-29T01:04:54+03:00,2026-11-29T01:08:54+03:00,Reception A,reception
+25,with_doctor,done,2026-11-29T01:08:54+03:00,2026-11-29T01:17:54+03:00,Doctor A,doctor
+25,test_ordered,done,2026-11-29T01:17:54+03:00,2026-11-29T01:21:54+03:00,Doctor A,doctor
+25,sample_taken,done,2026-11-29T01:21:54+03:00,2026-11-29T01:30:54+03:00,Nurse A,nurse
+25,in_lab,done,2026-11-29T01:30:54+03:00,2026-11-29T02:00:54+03:00,Lab A,lab
+25,result_ready,in_progress,2026-11-29T02:00:54+03:00,,,
+25,doctor_review,pending,,,,
+25,summary_approved,pending,,,,
+26,registered,done,2026-11-29T01:24:54+03:00,2026-11-29T01:29:54+03:00,Reception A,reception
+26,with_doctor,done,2026-11-29T01:29:54+03:00,2026-11-29T01:39:54+03:00,Doctor A,doctor
+26,test_ordered,not_needed,,,,
+26,sample_taken,not_needed,,,,
+26,in_lab,not_needed,,,,
+26,result_ready,not_needed,,,,
+26,doctor_review,not_needed,,,,
+26,summary_approved,done,2026-11-29T01:39:54+03:00,2026-11-29T01:42:54+03:00,Doctor A,doctor
+27,registered,done,2026-11-29T01:04:54+03:00,2026-11-29T01:08:54+03:00,Reception A,reception
+27,with_doctor,done,2026-11-29T01:08:54+03:00,2026-11-29T01:15:54+03:00,Doctor A,doctor
+27,test_ordered,done,2026-11-29T01:15:54+03:00,2026-11-29T01:17:54+03:00,Doctor A,doctor
+27,sample_taken,done,2026-11-29T01:17:54+03:00,2026-11-29T01:27:54+03:00,Nurse A,nurse
+27,in_lab,done,2026-11-29T01:27:54+03:00,2026-11-29T02:00:54+03:00,Lab A,lab
+27,result_ready,in_progress,2026-11-29T02:00:54+03:00,,,
+27,doctor_review,pending,,,,
+27,summary_approved,pending,,,,
+28,registered,done,2026-11-29T01:02:54+03:00,2026-11-29T01:05:54+03:00,Reception A,reception
+28,with_doctor,done,2026-11-29T01:05:54+03:00,2026-11-29T01:13:54+03:00,Doctor A,doctor
+28,test_ordered,done,2026-11-29T01:13:54+03:00,2026-11-29T01:16:54+03:00,Doctor A,doctor
+28,sample_taken,done,2026-11-29T01:16:54+03:00,2026-11-29T01:21:54+03:00,Nurse A,nurse
+28,in_lab,done,2026-11-29T01:21:54+03:00,2026-11-29T01:54:54+03:00,Lab A,lab
+28,result_ready,done,2026-11-29T01:54:54+03:00,2026-11-29T01:58:54+03:00,Lab A,lab
+28,doctor_review,in_progress,2026-11-29T01:58:54+03:00,,,
+28,summary_approved,pending,,,,
+29,registered,done,2026-11-29T01:12:54+03:00,2026-11-29T01:14:54+03:00,Reception A,reception
+29,with_doctor,done,2026-11-29T01:14:54+03:00,2026-11-29T01:22:54+03:00,Doctor A,doctor
+29,test_ordered,not_needed,,,,
+29,sample_taken,not_needed,,,,
+29,in_lab,not_needed,,,,
+29,result_ready,not_needed,,,,
+29,doctor_review,not_needed,,,,
+29,summary_approved,done,2026-11-29T01:22:54+03:00,2026-11-29T01:26:54+03:00,Doctor A,doctor
+30,registered,done,2026-11-29T00:54:54+03:00,2026-11-29T00:59:54+03:00,Reception A,reception
+30,with_doctor,done,2026-11-29T00:59:54+03:00,2026-11-29T01:07:54+03:00,Doctor A,doctor
+30,test_ordered,done,2026-11-29T01:07:54+03:00,2026-11-29T01:11:54+03:00,Doctor A,doctor
+30,sample_taken,done,2026-11-29T01:11:54+03:00,2026-11-29T01:21:54+03:00,Nurse A,nurse
+30,in_lab,done,2026-11-29T01:21:54+03:00,2026-11-29T01:56:54+03:00,Lab A,lab
+30,result_ready,done,2026-11-29T01:56:54+03:00,2026-11-29T01:59:54+03:00,Lab A,lab
+30,doctor_review,in_progress,2026-11-29T01:59:54+03:00,,,
+30,summary_approved,pending,,,,

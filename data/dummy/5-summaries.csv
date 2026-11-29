@@ -1,0 +1,31 @@
+patient_id,status,draft,next_step,go_to,tell_patient,help_needed,approved_by,approved_at
+1,pending,,,,,,,
+2,pending,,,,,,,
+3,approved,,Collect medicine at the pharmacy,Pharmacy window 2,Your next stop is the pharmacy.,,Doctor A,2026-11-29T01:30:54+03:00
+4,pending,,,,,,,
+5,pending,,,,,,,
+6,pending,,,,,,,
+7,pending,,,,,,,
+8,pending,,,,,,,
+9,pending,"{""next_step"": ""Return to the doctor"", ""go_to"": ""Room 3"", ""tell_patient"": ""We will call your name."", ""help_needed"": """"}",,,,,,
+10,pending,,,,,,,
+11,approved,,Return to the doctor,Room 3,The doctor is ready to see you.,Wheelchair,Doctor A,2026-11-29T01:36:54+03:00
+12,pending,,,,,,,
+13,pending,,,,,,,
+14,pending,,,,,,,
+15,pending,,,,,,,
+16,pending,,,,,,,
+17,pending,,,,,,,
+18,pending,,,,,,,
+19,pending,,,,,,,
+20,approved,,Book a follow-up visit,Front desk,Please book your next visit before you leave.,,Doctor A,2026-11-29T01:53:54+03:00
+21,pending,,,,,,,
+22,pending,,,,,,,
+23,pending,,,,,,,
+24,pending,,,,,,,
+25,pending,,,,,,,
+26,approved,,"Go home, follow-up as advised",Front desk,You are done for today.,,Doctor A,2026-11-29T01:42:54+03:00
+27,pending,,,,,,,
+28,pending,,,,,,,
+29,approved,,Wait for the nurse,Waiting area B,A nurse will call your name.,Interpreter,Doctor A,2026-11-29T01:26:54+03:00
+30,pending,,,,,,,

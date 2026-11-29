@@ -1,0 +1,20 @@
+patient_id,name,urgency,sample_number,result
+1,Full blood count,routine,S-1001,
+3,Blood sugar,routine,S-1003,Fictional result for demo
+5,Urine test,routine,S-1005,
+7,Malaria test,urgent,S-1007,
+9,Urine test,routine,S-1009,Fictional result for demo
+11,Malaria test,routine,S-1011,Fictional result for demo
+15,Blood sugar,routine,,
+16,Urine test,routine,S-1016,Fictional result for demo
+17,Urine test,routine,,
+18,Full blood count,routine,,
+19,Blood sugar,routine,,
+20,Full blood count,routine,S-1020,Fictional result for demo
+21,Malaria test,urgent,S-1021,
+22,Urine test,routine,S-1022,
+23,Malaria test,routine,S-1023,
+25,Malaria test,routine,S-1025,
+27,Blood sugar,routine,S-1027,
+28,Full blood count,urgent,S-1028,Fictional result for demo
+30,Urine test,routine,S-1030,Fictional result for demo

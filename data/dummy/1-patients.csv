@@ -1,0 +1,31 @@
+id,full_name,date_of_birth,file_number,phone,checked_in_at,reason_for_visit,allergies,doctor_notes
+1,Amina Wanjiru Otieno,1991-04-12,F-0001,0700 000 001,2026-11-29T00:26:54+03:00,Headache (fictional),Penicillin (fictional),Fictional note for demo.
+2,Brian Kiptoo Cheruiyot,1987-04-02,F-0002,0700 000 002,2026-11-29T01:59:54+03:00,Fever (fictional),None recorded,Fictional note for demo.
+3,Cynthia Achieng Owino,1995-11-19,F-0003,0700 000 003,2026-11-29T00:16:54+03:00,Fever (fictional),Penicillin (fictional),Fictional note for demo.
+4,Daniel Mwangi Karanja,1958-04-02,F-0004,0700 000 004,2026-11-29T02:00:54+03:00,Stomach pain (fictional),None recorded,Fictional note for demo.
+5,Esther Nyambura Gitau,1991-05-18,F-0005,0700 000 005,2026-11-29T01:11:54+03:00,Cough (fictional),None recorded,Fictional note for demo.
+6,Faith Chebet Rotich,1961-09-23,F-0006,0700 000 006,2026-11-29T01:54:54+03:00,Fever (fictional),Penicillin (fictional),Fictional note for demo.
+7,Mohammed Ahmed,1992-02-03,F-0007,0700 000 007,2026-11-29T01:22:54+03:00,Stomach pain (fictional),None recorded,Fictional note for demo.
+8,Mohamed Ahmed,1970-03-23,F-0008,0700 000 008,2026-11-29T01:53:54+03:00,Cough (fictional),None recorded,Fictional note for demo.
+9,Hassan Juma Bakari,1962-09-14,F-0009,0700 000 009,2026-11-29T00:43:54+03:00,Cough (fictional),None recorded,Fictional note for demo.
+10,Irene Moraa Nyakundi,1981-01-22,F-0010,0700 000 010,2026-11-29T01:54:54+03:00,Fever (fictional),Penicillin (fictional),Fictional note for demo.
+11,James Kariuki Njoroge,1985-12-22,F-0011,0700 000 011,2026-11-29T00:13:54+03:00,Fever (fictional),None recorded,Fictional note for demo.
+12,Khadija Salim Omar,1973-12-13,F-0012,0700 000 012,2026-11-29T01:28:54+03:00,Headache (fictional),None recorded,Fictional note for demo.
+13,Lucy Wambui Maina,1965-10-04,F-0013,0700 000 013,2026-11-29T01:42:54+03:00,Check-up (fictional),None recorded,Fictional note for demo.
+14,Grace Wanjiku Kamau,1963-12-08,F-0014,0700 000 014,2026-11-29T01:46:54+03:00,Check-up (fictional),None recorded,Fictional note for demo.
+15,Grace Wanjiku Kimau,1983-07-18,F-0015,0700 000 015,2026-11-29T01:43:54+03:00,Headache (fictional),None recorded,Fictional note for demo.
+16,Martin Wekesa Barasa,1969-03-03,F-0016,0700 000 016,2026-11-29T01:22:54+03:00,Cough (fictional),None recorded,Fictional note for demo.
+17,Nancy Atieno Ouko,1992-03-09,F-0017,0700 000 017,2026-11-29T01:45:54+03:00,Headache (fictional),None recorded,Fictional note for demo.
+18,Peter Mutua Musyoka,1994-10-11,F-0018,0700 000 018,2026-11-29T01:15:54+03:00,Cough (fictional),Penicillin (fictional),Fictional note for demo.
+19,Purity Kendi Muriuki,1980-07-13,F-0019,0700 000 019,2026-11-29T01:34:54+03:00,Fever (fictional),None recorded,Fictional note for demo.
+20,Samuel Lekishon Saitoti,1961-01-19,F-0020,0700 000 020,2026-11-29T00:41:54+03:00,Cough (fictional),Penicillin (fictional),Fictional note for demo.
+21,John Otieno Odhiambo,1994-07-05,F-0021,0700 000 021,2026-11-29T01:36:54+03:00,Headache (fictional),None recorded,Fictional note for demo.
+22,John Otieno Odiambo,1984-08-16,F-0022,0700 000 022,2026-11-29T01:23:54+03:00,Headache (fictional),None recorded,Fictional note for demo.
+23,Tabitha Nduku Kioko,1999-03-17,F-0023,0700 000 023,2026-11-29T01:28:54+03:00,Fever (fictional),None recorded,Fictional note for demo.
+24,Victor Ochieng Were,2003-09-10,F-0024,0700 000 024,2026-11-29T01:48:54+03:00,Fever (fictional),Penicillin (fictional),Fictional note for demo.
+25,Winnie Jepkosgei Kiprono,2004-04-18,F-0025,0700 000 025,2026-11-29T01:04:54+03:00,Stomach pain (fictional),Penicillin (fictional),Fictional note for demo.
+26,Yusuf Abdi Warsame,2002-04-07,F-0026,0700 000 026,2026-11-29T01:24:54+03:00,Stomach pain (fictional),None recorded,Fictional note for demo.
+27,Zawadi Mapenzi Katana,1985-05-07,F-0027,0700 000 027,2026-11-29T01:04:54+03:00,Stomach pain (fictional),None recorded,Fictional note for demo.
+28,Collins Simiyu Wafula,1985-04-11,F-0028,0700 000 028,2026-11-29T01:02:54+03:00,Cough (fictional),None recorded,Fictional note for demo.
+29,Mercy Naliaka Wanyonyi,1979-12-25,F-0029,0700 000 029,2026-11-29T01:12:54+03:00,Cough (fictional),None recorded,Fictional note for demo.
+30,Kevin Gathogo Ndirangu,1984-07-24,F-0030,0700 000 030,2026-11-29T00:54:54+03:00,Fever (fictional),Penicillin (fictional),Fictional note for demo.
