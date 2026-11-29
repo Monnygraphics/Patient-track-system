@@ -106,3 +106,25 @@ def test_sign_up_page_lists_only_admin_contacts_and_logout_works():
     browser.post("/api/auth/logout")
     browser.cookies.set(auth.COOKIE, cookie)
     assert browser.get("/api/auth/me").status_code == 401
+
+
+def test_online_mode_signs_in_across_copies_and_refuses_forgery(monkeypatch):
+    monkeypatch.setattr(auth, "HOSTED", True)
+    browser, answer = sign_in(USERS["reception"])
+    assert answer.status_code == 200
+    with auth.connect() as con:
+        con.execute("DELETE FROM sessions")  # another copy has no stored sessions
+    assert browser.get("/api/board").status_code == 200
+    token = browser.cookies.get(auth.COOKIE).strip('"')
+    forged = TestClient(app)
+    forged.cookies.set(auth.COOKIE, token.replace(USERS["reception"], USERS["admin"]))
+    assert forged.get("/api/admin/users").status_code == 401
+    admin_browser = sign_in(USERS["admin"])[0]
+    assert admin_browser.get("/api/admin/users").status_code == 200
+    assert admin_browser.post("/api/admin/users", json=PERSON).status_code == 409
+
+
+def test_online_mode_without_a_strong_password_lets_nobody_in(monkeypatch):
+    monkeypatch.setattr(auth, "HOSTED", True)
+    monkeypatch.setenv("PTS_DEMO_PASSWORD", "short1")
+    assert sign_in(USERS["admin"], "short1")[1].status_code == 503

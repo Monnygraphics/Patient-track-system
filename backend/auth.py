@@ -29,6 +29,43 @@ MAX_FAILS = 5
 LOCK_MINUTES = 5
 WRONG = "Wrong username or password."
 
+# Online hosting runs several copies of the app, each with its own temporary database.
+# Every copy therefore starts the same accounts from one password set on the host,
+# and the sign in cookie is signed so any copy can check it.
+HOSTED = os.environ.get("PTS_HOSTED") == "1"
+HOSTED_MINIMUM = 12
+
+
+def host_password() -> str:
+    return os.environ.get("PTS_DEMO_PASSWORD", "")
+
+
+def hosted_ready() -> bool:
+    return len(host_password()) >= HOSTED_MINIMUM
+
+
+def sign(text: str) -> str:
+    key = hashlib.scrypt(host_password().encode(), salt=b"pts-session-key", n=2**14, r=8, p=1, dklen=32)
+    return hmac.new(key, text.encode(), hashlib.sha256).hexdigest()
+
+
+def signed_token(username: str) -> str:
+    body = f"{username}|{int(rules.now().timestamp()) + SESSION_HOURS * 3600}"
+    return f"{body}|{sign(body)}"
+
+
+def signed_username(token: str) -> str | None:
+    parts = token.split("|")
+    if not hosted_ready() or len(parts) != 3 or not parts[1].isdigit():
+        return None
+    good = hmac.compare_digest(sign(f"{parts[0]}|{parts[1]}"), parts[2])
+    return parts[0] if good and int(parts[1]) > rules.now().timestamp() else None
+
+
+def local_only() -> None:
+    if HOSTED:
+        raise HTTPException(409, "Account changes are turned off in the online demo. Use the version on the hospital computer.")
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE COLLATE NOCASE, full_name TEXT NOT NULL,
@@ -135,16 +172,18 @@ def setup() -> None:
         if con.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
             return
         shared = os.environ.get("PTS_DEMO_PASSWORD")
+        if HOSTED and not hosted_ready():
+            shared = None
         lines = ["Starting accounts for this computer. Keep this file private; it is not in git.", ""]
         for number, (username, name, role, status, must_change) in enumerate(STARTERS, 1):
             password = shared or new_password()
             create(con, username=username, full_name=name, role=role, password=password, created_by="setup",
                    email=f"{username}@example.org", phone=f"0700 000 {900 + number}",
-                   status=status, must_change=must_change)
+                   status=status, must_change=0 if HOSTED else must_change)
             note = " (suspended)" if status == "suspended" else " (must change password)" if must_change else ""
             lines.append(f"{role:<10} {username:<18} {password}{note}")
         log(con, "setup", "Created starting accounts")
-        if not shared:
+        if not shared and not HOSTED:
             path().with_name("demo-logins.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -163,7 +202,14 @@ def digest(token: str) -> str:
 
 def signed_in(request: Request) -> dict:
     token = request.cookies.get(COOKIE)
-    if token:
+    if token and HOSTED:
+        username = signed_username(token)
+        if username:
+            with connect() as con:
+                row = con.execute("SELECT * FROM users WHERE username = ?", [username]).fetchone()
+            if row and row["status"] == "active":
+                return public(row)
+    elif token:
         with connect() as con:
             row = con.execute(
                 """SELECT u.*, s.expires_at AS session_ends FROM sessions s JOIN users u ON u.id = s.user_id
@@ -223,6 +269,8 @@ class Reset(BaseModel):
 
 @router.post("/auth/login")
 def login(body: Login, request: Request, response: Response):
+    if HOSTED and not hosted_ready():
+        raise HTTPException(503, "Sign in is not set up on this server yet.")
     username = body.username.strip()
     with connect() as con:
         row = con.execute("SELECT * FROM users WHERE username = ?", [username]).fetchone()
@@ -242,7 +290,7 @@ def login(body: Login, request: Request, response: Response):
             log(con, row["username"], "Blocked sign in (suspended)")
             con.commit()
             raise HTTPException(403, "This account is suspended. Contact your administrator.")
-        token = secrets.token_urlsafe(32)
+        token = signed_token(row["username"]) if HOSTED else secrets.token_urlsafe(32)
         con.execute("DELETE FROM sessions WHERE expires_at < ?", [now()])
         db.insert(con, "sessions", {"token_hash": digest(token), "user_id": row["id"], "created_at": now(),
                                     "expires_at": later(hours=SESSION_HOURS)})
@@ -272,6 +320,7 @@ def me(user: dict = Depends(signed_in)):
 
 @router.post("/auth/password")
 def change_password(body: PasswordChange, request: Request, user: dict = Depends(signed_in)):
+    local_only()
     strong_enough(body.new)
     with connect() as con:
         row = con.execute("SELECT password_hash FROM users WHERE id = ?", [user["id"]]).fetchone()
@@ -327,6 +376,7 @@ def activity(_: dict = Depends(admin)):
 
 @router.post("/admin/users")
 def add_user(body: NewPerson, actor: dict = Depends(admin)):
+    local_only()
     if body.role not in ALL_ROLES:
         raise HTTPException(422, "Choose a role.")
     strong_enough(body.password)
@@ -344,6 +394,7 @@ def add_user(body: NewPerson, actor: dict = Depends(admin)):
 
 @router.put("/admin/users/{user_id}")
 def edit_user(user_id: int, body: Person, actor: dict = Depends(admin)):
+    local_only()
     if body.role not in ALL_ROLES:
         raise HTTPException(422, "Choose a role.")
     try:
@@ -367,6 +418,7 @@ def edit_user(user_id: int, body: Person, actor: dict = Depends(admin)):
 
 @router.post("/admin/users/{user_id}/status")
 def set_status(user_id: int, body: Status, actor: dict = Depends(admin)):
+    local_only()
     if body.status not in ("active", "suspended"):
         raise HTTPException(422, "Choose active or suspended.")
     with connect() as con:
@@ -384,6 +436,7 @@ def set_status(user_id: int, body: Status, actor: dict = Depends(admin)):
 
 @router.post("/admin/users/{user_id}/password")
 def reset_password(user_id: int, body: Reset, actor: dict = Depends(admin)):
+    local_only()
     strong_enough(body.password)
     with connect() as con:
         row = find(con, user_id)
@@ -399,6 +452,7 @@ def reset_password(user_id: int, body: Reset, actor: dict = Depends(admin)):
 
 @router.delete("/admin/users/{user_id}")
 def delete_user(user_id: int, actor: dict = Depends(admin)):
+    local_only()
     with connect() as con:
         con.execute("BEGIN IMMEDIATE")
         row = find(con, user_id)

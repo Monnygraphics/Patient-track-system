@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 os.environ.setdefault("PTS_DB", "/tmp/patients.db")
+os.environ["PTS_HOSTED"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 import db  # noqa: E402
