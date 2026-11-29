@@ -42,7 +42,7 @@ export default function Search({ role, open, picked }) {
       <form onSubmit={search}>
         <div className="field">
           <Lens size={22} aria-hidden="true" />
-          <input autoFocus aria-label="Name or file number" placeholder="e.g. Amina Otieno or F-0001" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input autoFocus={window.innerWidth > 700} enterKeyHint="search" aria-label="Name or file number" placeholder="e.g. Amina Otieno or F-0001" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         <button className="primary">Search</button>
       </form>
