@@ -7,7 +7,12 @@ export function Similar({ list }) {
   return <p className="warn"><TriangleAlert size={18} aria-hidden="true" />Similar name: {list.map((p) => `${p.full_name} (${p.file_number})`).join(', ')}. Check before selecting.</p>
 }
 
-export default function Search({ role, open, picked }) {
+const greeting = () => {
+  const hour = new Date().getHours()
+  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+}
+
+export default function Search({ role, staff, open, picked }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState(null)
   const [error, setError] = useState('')
@@ -37,15 +42,17 @@ export default function Search({ role, open, picked }) {
 
   return (
     <section className="search">
-      <h1>Find a patient</h1>
-      <p className="muted">Search by up to three names, or by file number.</p>
-      <form onSubmit={search}>
-        <div className="field">
-          <Lens size={22} aria-hidden="true" />
-          <input autoFocus={window.innerWidth > 700} enterKeyHint="search" aria-label="Name or file number" placeholder="e.g. Amina Otieno or F-0001" value={query} onChange={(e) => setQuery(e.target.value)} />
-        </div>
-        <button className="primary">Search</button>
-      </form>
+      <div className="hero">
+        <p>{greeting()}, {staff}</p>
+        <h1>Who are you looking for?</h1>
+        <form onSubmit={search}>
+          <div className="field">
+            <Lens size={22} aria-hidden="true" />
+            <input autoFocus={window.innerWidth > 700} enterKeyHint="search" aria-label="Name or file number" placeholder="Name or file number" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          <button className="sun">Search</button>
+        </form>
+      </div>
       {error && <p className="error">{error}</p>}
       {results && !results.length && <p className="card">No patient found. Check the spelling or file number.</p>}
       {results?.map((p) => (

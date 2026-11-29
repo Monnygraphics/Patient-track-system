@@ -72,7 +72,7 @@ class SummaryIn(BaseModel):
 
 @app.get("/api/settings")
 def settings():
-    keep = ("name", "address", "hours", "system_name", "banner", "lab_extension", "steps",
+    keep = ("name", "short_name", "address", "hours", "system_name", "lab_extension", "steps",
             "quick_messages", "quick_replies")
     return {k: rules.SETTINGS[k] for k in keep}
 

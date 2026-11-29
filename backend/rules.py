@@ -140,7 +140,7 @@ def board_row(record: dict) -> dict:
         group = "on_time"
     asked = [m for m in record["messages"] if m["step"] == current]
     return {
-        "id": patient["id"], "file_number": patient["file_number"],
+        "id": patient["id"], "file_number": patient["file_number"], "step": current,
         "initials": initials(patient["full_name"]), "group": group,
         "label": step["label"] if step else "Visit complete",
         "actual_minutes": step["actual_minutes"] if step else None,
