@@ -193,3 +193,57 @@ def test_say_uses_only_approved_text_and_admits_missing_updates():
     post("/api/patients/9/summary/approve", "doctor")
     assert get(9)["say"] == "We will call your name when the doctor is ready"
     assert "say" not in get(9, "lab")
+
+
+NEW = {"by": "Reception A", "full_name": "Ruth Chepkemoi Lagat", "date_of_birth": "1994-05-02", "phone": "0700 000 031"}
+
+
+def test_register_patient_then_walk_the_visit():
+    assert post("/api/patients", "lab", NEW).status_code == 403
+    made = post("/api/patients", "reception", NEW).json()
+    pid = made["id"]
+    assert made["file_number"] == "F-0031" and made["current_step"] == "registered"
+    post(f"/api/patients/{pid}/steps/registered/complete", "reception")
+    post(f"/api/patients/{pid}/steps/with_doctor/complete", "doctor")
+    order = {"by": "Doctor A", "test_name": "Urine test", "urgency": "urgent"}
+    post(f"/api/patients/{pid}/steps/test_ordered/complete", "doctor", order)
+    post(f"/api/patients/{pid}/steps/sample_taken/complete", "nurse")
+    lab = get(pid, "lab")
+    assert lab["test"]["name"] == "Urine test" and lab["test"]["sample_number"] == "S-1031"
+    assert "test" not in get(pid) and get(pid)["steps"][0]["by"] == "Tester"
+
+
+def test_register_warns_about_similar_names_and_bad_input():
+    twin = {**NEW, "full_name": "Mohammed Ahmed"}
+    refused = post("/api/patients", "reception", twin)
+    assert refused.status_code == 409 and "F-0007" in refused.json()["detail"]
+    assert post("/api/patients", "reception", {**twin, "confirm_different": True}).status_code == 200
+    for bad in ({"phone": "0712 345 678"}, {"full_name": "Cher"}, {"date_of_birth": "2999-01-01"}):
+        assert post("/api/patients", "reception", {**NEW, **bad}).status_code == 422
+
+
+def test_lists_reports_history_and_reset():
+    assert len(client.get("/api/board?everyone=true", headers=h("reception")).json()["rows"]) == 30
+    report = client.get("/api/reports", headers=h("reception")).json()
+    assert report["patients"] == 30 and report["complete"] == 5 and len(report["steps"]) == 8
+    assert "Amina" not in json.dumps(report)
+    post("/api/patients/1/messages", "reception", {"by": "R", "note": "Any update?"})
+    mid = client.get("/api/messages", headers=h("lab")).json()[0]["id"]
+    post(f"/api/messages/{mid}/reply", "lab", {"by": "L", "reply": "Ready soon"})
+    assert len(client.get("/api/messages?history=true", headers=h("lab")).json()) == 1
+    post("/api/patients", "reception", NEW)
+    assert post("/api/reset", "reception").json() == {"patients": 30}
+
+
+def test_settings_change_delay_rule_and_are_validated():
+    before = client.get("/api/settings").json()
+    keep = {"steps": [{k: s[k] for k in ("key", "expected_minutes", "room")} for s in before["steps"]],
+            "quick_messages": before["quick_messages"]}
+    slow = json.loads(json.dumps(keep))
+    slow["steps"][4]["expected_minutes"] = 120
+    assert client.put("/api/settings", headers=h("reception"), json=slow).status_code == 200
+    assert not step(get(1), "in_lab")["delayed"]
+    slow["steps"][4]["expected_minutes"] = 0
+    assert client.put("/api/settings", headers=h("reception"), json=slow).status_code == 422
+    client.put("/api/settings", headers=h("reception"), json=keep)
+    assert step(get(1), "in_lab")["delayed"]

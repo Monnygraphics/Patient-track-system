@@ -1,5 +1,5 @@
 import { Check, ClipboardList, FileCheck, FlaskConical, Stethoscope, Syringe, TestTube, UserRound } from 'lucide-react'
-import { stateOf } from '../api.js'
+import { stateOf, time } from '../api.js'
 
 // Positions on the floor plan: x in percent, y in pixels. One per step, in order.
 const SPOTS = [[12, 200], [12, 82], [37, 82], [37, 200], [63, 200], [88, 200], [88, 82], [63, 82]]
@@ -58,6 +58,7 @@ export default function Tracker({ patient }) {
               <span className="what">
                 <strong>{s.label}</strong>
                 <span>{s.room} · {s.actual_minutes === null ? `Expected ${s.expected_minutes} min` : `${s.actual_minutes} of ${s.expected_minutes} min`}</span>
+                {s.by && <span className="who-did">{s.by}{s.finished_at && ` at ${time(s.finished_at)}`}</span>}
               </span>
               <span className={'pill ' + state.id}>{state.label}</span>
             </li>

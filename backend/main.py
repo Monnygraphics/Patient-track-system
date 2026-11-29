@@ -1,5 +1,8 @@
 """API. The X-Role header is a demo switch, not security: real use needs staff logins."""
+import json
+from datetime import date
 from pathlib import Path
+from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -7,9 +10,15 @@ from pydantic import BaseModel, Field
 
 import db
 import rules
+import seed
 from summary import draft_summary
 
 app = FastAPI(title="Patient Track System")
+
+# Changes made on the Settings page are kept beside the database, not in git.
+SAVED = db.path().with_name("settings.local.json")
+if SAVED.exists():
+    rules.apply_settings(json.loads(SAVED.read_text(encoding="utf-8")))
 
 
 def role(x_role: str = Header("")) -> str:
@@ -50,6 +59,31 @@ class By(BaseModel):
     by: str = Field(min_length=1, max_length=60)
 
 
+class Complete(By):
+    test_name: str | None = Field(None, max_length=60)
+    urgency: Literal["routine", "urgent"] = "routine"
+
+
+class NewPatient(By):
+    full_name: str = Field(min_length=3, max_length=80)
+    date_of_birth: date
+    phone: str = Field(pattern=r"^0700 000 \d{3}$")
+    reason_for_visit: str = Field("", max_length=120)
+    allergies: str = Field("", max_length=120)
+    confirm_different: bool = False
+
+
+class StepSetting(BaseModel):
+    key: str
+    expected_minutes: int = Field(ge=1, le=600)
+    room: str = Field(min_length=1, max_length=60)
+
+
+class SettingsIn(BaseModel):
+    steps: list[StepSetting]
+    quick_messages: list[str] = Field(min_length=1, max_length=8)
+
+
 class Message(By):
     note: str = Field(min_length=1, max_length=200)
 
@@ -77,8 +111,65 @@ def settings():
     return {k: rules.SETTINGS[k] for k in keep}
 
 
+@app.put("/api/settings")
+def change_settings(body: SettingsIn, r: str = Depends(role)):
+    messages = [m.strip()[:200] for m in body.quick_messages if m.strip()]
+    if not messages:
+        raise HTTPException(422, "Keep at least one quick message.")
+    changes = {"steps": [x.model_dump() for x in body.steps], "quick_messages": messages}
+    rules.apply_settings(changes)
+    SAVED.write_text(json.dumps(changes), encoding="utf-8")
+    return settings()
+
+
+@app.post("/api/reset")
+def reset(r: str = Depends(role)):
+    """Reload the starting patients, with fresh timers."""
+    return {"patients": seed.seed()}
+
+
+@app.get("/api/reports")
+def reports(r: str = Depends(role)):
+    """Totals only: no names or clinical detail."""
+    with db.connect() as con:
+        records = [db.get_patient(con, i) for i, _ in db.all_patient_names(con)]
+    return rules.report(records)
+
+
+@app.post("/api/patients")
+def register(body: NewPatient, r: str = Depends(role)):
+    allow(r, "reception", "nurse")
+    name = " ".join(body.full_name.split())
+    if len(name.split()) < 2:
+        raise HTTPException(422, "Enter at least two names.")
+    if body.date_of_birth > rules.now().date():
+        raise HTTPException(422, "Date of birth cannot be in the future.")
+    with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        everyone = db.all_patient_names(con)
+        same = rules.similar_ids(0, name, everyone)
+        if same and not body.confirm_different:
+            names = dict(everyone)
+            listed = ", ".join(f"{names[i]} (F-{i:04d})" for i in same)
+            raise HTTPException(409, f"Similar name already registered: {listed}. Check this is a different person.")
+        pid = max((i for i, _ in everyone), default=0) + 1
+        at = stamp()
+        db.insert(con, "patients", {
+            "id": pid, "full_name": name, "date_of_birth": body.date_of_birth.isoformat(),
+            "file_number": f"F-{pid:04d}", "phone": body.phone, "checked_in_at": at,
+            "reason_for_visit": body.reason_for_visit.strip() or "Not recorded",
+            "allergies": body.allergies.strip() or "None recorded", "doctor_notes": ""})
+        for key in rules.KEYS:
+            first = key == rules.KEYS[0]
+            db.insert(con, "steps", {"patient_id": pid, "key": key,
+                                     "status": "in_progress" if first else "pending",
+                                     "started_at": at if first else None})
+        db.insert(con, "summaries", {"patient_id": pid, "status": "pending"})
+        return profile(con, r, pid)
+
+
 @app.get("/api/board")
-def board(r: str = Depends(role)):
+def board(everyone: bool = False, r: str = Depends(role)):
     """Who needs attention. Longest overrun first."""
     order = ("delayed", "missing", "summary", "on_time", "complete")
     with db.connect() as con:
@@ -86,7 +177,7 @@ def board(r: str = Depends(role)):
     over = lambda x: (x["actual_minutes"] or 0) - (x["expected_minutes"] or 0)
     rows.sort(key=lambda x: (order.index(x["group"]), -over(x)))
     return {"counts": {g: sum(x["group"] == g for x in rows) for g in order},
-            "rows": [x for x in rows if x["group"] != "complete"]}
+            "rows": [x for x in rows if everyone or x["group"] != "complete"]}
 
 
 @app.get("/api/patients")
@@ -112,7 +203,7 @@ def get_profile(patient_id: int, r: str = Depends(role)):
 
 
 @app.post("/api/patients/{patient_id}/steps/{key}/complete")
-def complete(patient_id: int, key: str, body: By, r: str = Depends(role)):
+def complete(patient_id: int, key: str, body: Complete, r: str = Depends(role)):
     if key not in rules.KEYS:
         raise HTTPException(404, "Step not found.")
     allow(r, *rules.STEP[key]["roles"])
@@ -127,6 +218,12 @@ def complete(patient_id: int, key: str, body: By, r: str = Depends(role)):
             raise HTTPException(409, "Approve the summary to finish this step.")
         db.save_step(con, patient_id, key, status="done", finished_at=stamp(),
                      started_at=steps[key]["started_at"] or stamp(), by=body.by, role=r)
+        if key == "test_ordered" and body.test_name and body.test_name.strip():
+            con.execute("INSERT OR IGNORE INTO tests (patient_id, name, urgency) VALUES (?, ?, ?)",
+                        [patient_id, body.test_name.strip(), body.urgency])
+        if key == "sample_taken":
+            con.execute("UPDATE tests SET sample_number = ? WHERE patient_id = ? AND sample_number IS NULL",
+                        [f"S-{1000 + patient_id}", patient_id])
         start_next(con, patient_id)
         return profile(con, r, patient_id)
 
@@ -179,13 +276,16 @@ def reply(message_id: int, body: Reply, r: str = Depends(role)):
 
 
 @app.get("/api/messages")
-def inbox(r: str = Depends(role)):
+def inbox(history: bool = False, r: str = Depends(role)):
     """Reception and nurses see their sent messages. Lab and doctor see what waits for them."""
-    where = ("from_role = ?" if r in ("reception", "nurse") else "to_role = ? AND reply IS NULL")
+    if r in ("reception", "nurse"):
+        where = "from_role = ?"
+    else:
+        where = "to_role = ?" if history else "to_role = ? AND reply IS NULL"
     with db.connect() as con:
         return [dict(m) for m in con.execute(
             f"""SELECT m.*, p.full_name, p.file_number FROM messages m
-                JOIN patients p ON p.id = m.patient_id WHERE m.{where} ORDER BY m.id DESC LIMIT 20""", [r])]
+                JOIN patients p ON p.id = m.patient_id WHERE m.{where} ORDER BY m.id DESC LIMIT {100 if history else 20}""", [r])]
 
 
 @app.post("/api/patients/{patient_id}/summary/draft")

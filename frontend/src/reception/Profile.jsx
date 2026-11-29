@@ -22,6 +22,7 @@ export default function Profile({ id, role, staff, settings, back }) {
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
   const [toast, setToast] = useState('')
+  const [test, setTest] = useState({ test_name: 'Full blood count', urgency: 'routine' })
 
   useEffect(() => {
     if (!toast) return
@@ -86,7 +87,7 @@ export default function Profile({ id, role, staff, settings, back }) {
               return (
                 <li key={s.key} className={st.id}>
                   <span className={'pill ' + st.id}>{st.label}</span>
-                  <span className="grow">{s.label}</span>
+                  <span className="grow">{s.label}{s.by && <small className="who-did">{s.by}{s.finished_at && ` at ${time(s.finished_at)}`}</small>}</span>
                   <span>{s.actual_minutes === null ? `Expected ${s.expected_minutes} min` : `${s.actual_minutes} of ${s.expected_minutes} min`}</span>
                 </li>
               )
@@ -95,8 +96,23 @@ export default function Profile({ id, role, staff, settings, back }) {
         </div>
 
         <div className="stack side">
+          {p.can_complete && current.key === 'test_ordered' && !p.test && (
+            <article className="card">
+              <h2>Order the test</h2>
+              <label>Test
+                <select value={test.test_name} onChange={(e) => setTest({ ...test, test_name: e.target.value })}>
+                  {['Full blood count', 'Urine test', 'Malaria test', 'Blood sugar'].map((t) => <option key={t}>{t}</option>)}
+                </select>
+              </label>
+              <label>Urgency
+                <select value={test.urgency} onChange={(e) => setTest({ ...test, urgency: e.target.value })}>
+                  <option value="routine">Routine</option><option value="urgent">Urgent</option>
+                </select>
+              </label>
+            </article>
+          )}
           {p.can_complete && (
-            <button className="primary big" disabled={busy} onClick={() => act(`/patients/${id}/steps/${current.key}/complete`)}>Mark done: {current.label}</button>
+            <button className="primary big" disabled={busy} onClick={() => act(`/patients/${id}/steps/${current.key}/complete`, 'POST', current.key === 'test_ordered' ? { by: staff, ...test } : { by: staff })}>Mark done: {current.label}</button>
           )}
           {p.can_skip_test && (
             <button disabled={busy} onClick={() => act(`/patients/${id}/steps/test_ordered/not-needed`)}>No test needed</button>

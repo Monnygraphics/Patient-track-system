@@ -14,6 +14,7 @@ This file is the team's single source of truth. If something changes, change it 
 6. `db.py` functions take a database connection first, and demo data comes from `data/make_patients.py`.
 7. Added after a stress test (`docs/STRESS-TEST.md`): hospital styling, a desk board (`GET /api/board`) and a "Say to the patient" line.
 8. On-screen demo labels were removed at the lead's request. Doctor, lab and nurse views open on their own queue.
+9. Added a menu, patient registration, patient list, messages, reports, settings and help. Login comes later.
 
 ---
 

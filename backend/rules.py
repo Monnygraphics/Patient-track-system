@@ -36,6 +36,37 @@ TEST_FIELDS = {
 SEES_SUMMARY = ("reception", "nurse", "doctor")
 
 
+def apply_settings(changes: dict) -> None:
+    """Waiting times, rooms and quick messages. Replies stay fixed to protect privacy."""
+    for item in changes.get("steps", []):
+        spec = STEP.get(item["key"])
+        if spec:
+            spec.update(expected_minutes=item["expected_minutes"], room=item["room"].strip() or spec["room"])
+    if changes.get("quick_messages"):
+        SETTINGS["quick_messages"] = changes["quick_messages"]
+
+
+def report(records: list) -> dict:
+    rows = [board_row(r) for r in records]
+    views = [step_views(r["steps"]) for r in records]
+    steps = []
+    for i, key in enumerate(KEYS):
+        taken = [v[i]["actual_minutes"] for v in views
+                 if v[i]["status"] == "done" and v[i]["actual_minutes"] is not None]
+        steps.append({
+            "key": key, "label": STEP[key]["label"], "expected_minutes": STEP[key]["expected_minutes"],
+            "average_minutes": round(sum(taken) / len(taken)) if taken else None, "completed": len(taken),
+            "over": sum(m > STEP[key]["expected_minutes"] for m in taken),
+            "waiting": sum(row["step"] == key for row in rows)})
+    sent = [m for r in records for m in r["messages"]]
+    waits = [minutes_between(m["at"], datetime.fromisoformat(m["replied_at"])) for m in sent if m["reply"]]
+    count = lambda g: sum(row["group"] == g for row in rows)
+    return {"patients": len(rows), "open": len(rows) - count("complete"), "complete": count("complete"),
+            "delayed": count("delayed"), "missing": count("missing"), "steps": steps,
+            "messages": {"sent": len(sent), "answered": len(waits),
+                         "average_reply_minutes": round(sum(waits) / len(waits)) if waits else None}}
+
+
 def now() -> datetime:
     return datetime.now().astimezone()
 
