@@ -46,6 +46,24 @@ export default function Tracker({ patient }) {
           <div className={'marker ' + here} style={{ left: `${SPOTS[at][0]}%`, top: SPOTS[at][1] }}>{initials}</div>
         </div>
       </div>
+      {/* Phones get the same journey as a top-to-bottom route. */}
+      <ol className="route">
+        {steps.map((s, i) => {
+          const state = stateOf(s)
+          const Icon = state.id === 'done' ? Check : ICONS[i]
+          const current = i === at && found !== -1
+          return (
+            <li key={s.key} className={state.id + (current ? ' here' : '')} aria-current={current ? 'step' : undefined}>
+              <span className="dot"><Icon size={18} aria-hidden="true" /></span>
+              <span className="what">
+                <strong>{s.label}</strong>
+                <span>{s.room.replace(' (demo)', '')} · {s.actual_minutes === null ? `Expected ${s.expected_minutes} min` : `${s.actual_minutes} of ${s.expected_minutes} min`}</span>
+              </span>
+              <span className={'pill ' + state.id}>{state.label}</span>
+            </li>
+          )
+        })}
+      </ol>
       <p className="muted note">Demo floor plan. Position follows the steps staff record, not GPS.</p>
     </figure>
   )

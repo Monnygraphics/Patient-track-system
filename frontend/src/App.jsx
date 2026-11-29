@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Clock, ConciergeBell, FlaskConical, MapPin, Stethoscope, Syringe } from 'lucide-react'
+import { ConciergeBell, FlaskConical, Stethoscope, Syringe } from 'lucide-react'
 import { call } from './api.js'
 import Search from './reception/Search.jsx'
 import Board from './reception/Board.jsx'
@@ -33,22 +33,17 @@ export default function App() {
 
   return (
     <>
-      <div className="strip">
-        <span><MapPin size={15} aria-hidden="true" /> {settings.address}</span>
-        <span><Clock size={15} aria-hidden="true" /> {settings.hours}</span>
-        <span className="demo">{settings.banner}</span>
-      </div>
       <header>
         <button className="brand" onClick={() => open(null)}>
           <span className="bar" aria-hidden="true" />
-          <span><strong>{settings.name}</strong><span>{settings.system_name}</span></span>
+          <span><strong>{settings.name}</strong><span>{settings.system_name} <em className="tag">Demo</em></span></span>
         </button>
         <nav aria-label="Demo view">
           {Object.entries(ROLES).map(([id, [label, Icon]]) => (
             <button key={id} aria-pressed={role === id} onClick={() => switchRole(id)}><Icon size={18} aria-hidden="true" />{label}</button>
           ))}
         </nav>
-        <label className="staff">Staff name
+        <label className="staff"><span>Staff name</span>
           <input value={names[role]} maxLength={60} onChange={(e) => setNames({ ...names, [role]: e.target.value })} />
         </label>
       </header>
@@ -63,6 +58,10 @@ export default function App() {
             </div>
           )}
       </main>
+      <footer>
+        <p>{settings.banner}</p>
+        <p>{settings.address} · {settings.hours}</p>
+      </footer>
     </>
   )
 }
