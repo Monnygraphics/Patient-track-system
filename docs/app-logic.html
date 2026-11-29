@@ -1,0 +1,203 @@
+<meta charset="utf-8">
+<title>Patient Track Logic Tree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Yantramanav:wght@700&display=swap">
+<style>
+/* Layout: one column; each top branch is a panel holding an indented tree */
+:root { --bg:#f2f4fd; --panel:#fff; --fg:#141c33; --muted:#55607a; --line:#c4cdea; --brand:#0621b4; --sun:#f4cf16; --on-sun:#141c33; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0b1026; --panel:#151c3a; --fg:#eef1ff; --muted:#a9b3d6; --line:#3a4678; --brand:#93a5ff; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#0b1026; --panel:#151c3a; --fg:#eef1ff; --muted:#a9b3d6; --line:#3a4678; --brand:#93a5ff; color-scheme:dark }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 Roboto, system-ui, sans-serif; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+main { max-width:900px; margin:0 auto; padding-block:28px 56px; display:grid; gap:14px; }
+h1 { margin:0; font:700 clamp(30px,6vw,46px)/1.05 Yantramanav, Roboto, sans-serif; text-wrap:balance; }
+header p { margin:6px 0 0; color:var(--muted); max-width:62ch; }
+.bar { display:flex; gap:8px; flex-wrap:wrap; }
+button { font:500 14px Roboto, sans-serif; min-height:40px; padding:6px 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; }
+button:focus-visible, summary:focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
+.root { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:6px 14px; min-width:0; }
+summary { cursor:pointer; list-style:none; display:flex; gap:8px; align-items:baseline; padding:4px 0; }
+summary::-webkit-details-marker { display:none; }
+summary::before { content:"+"; flex:none; width:18px; height:18px; border-radius:5px; background:var(--sun); color:var(--on-sun); font:700 14px/18px Roboto, sans-serif; text-align:center; align-self:flex-start; margin-top:2px; }
+details[open] > summary::before { content:"\2212"; }
+.root > details > summary { font:700 22px/1.25 Yantramanav, Roboto, sans-serif; color:var(--brand); }
+ul { list-style:none; margin:0 0 2px 8px; padding:0; }
+li { position:relative; padding-left:18px; min-width:0; overflow-wrap:anywhere; }
+li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:2px solid var(--line); }
+li::after { content:""; position:absolute; left:0; top:15px; width:12px; border-top:2px solid var(--line); }
+li:last-child::before { bottom:auto; height:17px; }
+.leaf { padding:4px 0; }
+.name { font-weight:500; }
+.note { color:var(--muted); }
+</style>
+<main>
+  <header>
+    <h1>How Patient Track works</h1>
+    <p>The whole app as a tree: the problem, what happens during a visit, the rules, the data and where each part lives in the code. Tap a yellow box to open or close a branch.</p>
+  </header>
+  <div class="bar"><button id="open" type="button">Open all</button><button id="close" type="button">Close all</button></div>
+  <div id="out"></div>
+</main>
+<script type="text/plain" id="tree">
+The problem we picked
+  Claude Impact Lab: Health, Nairobi :: with Guru Nanak Ramgarhia Sikh Hospital
+  Track 2, Front desk and outreach: "Where's my result?"
+    The brief :: Reception needs the test's latest step, and a flag if it is old or missing
+    Latest step :: visit map, step list and desk board
+    Old :: "Delayed" when a step runs past its expected time
+    Missing :: "Update missing" when a later step is done before an earlier one
+  Borrowed from the flagship problem
+    Lookalike names :: warning shown, staff confirm identity, records are never merged
+    Closed network :: the local version runs with the internet off
+  Rules from the brief
+    Fictional data only
+    Open source, donated to the hospital :: MIT licence
+    Staff decide, not the tool :: a doctor approves every summary
+A visit, step by step
+  1 Registered :: reception, 5 min
+  2 With doctor :: doctor, 15 min
+  3 Lab test ordered :: doctor, 5 min
+    No test needed :: doctor only, skips steps 3 to 7 and starts step 8
+  4 Sample taken :: nurse or lab, 10 min
+  5 In lab :: lab, 45 min
+  6 Result ready :: lab, 5 min
+  7 Doctor review :: doctor, 15 min
+  8 Next steps ready :: finished only by the doctor approving the summary
+What each person does
+  Everyone
+    Opens a view :: Reception, Nurse, Lab or Doctor
+    Searches :: up to three names in any order, or a file number
+    Uses the board :: late visits first; initials and file numbers only
+  Reception
+    Search or tap a visit
+      Confirm identity :: name, date of birth, file number, check-in time
+        Patient screen
+          Say to the patient :: ready sentence
+          Visit map and steps :: refreshes every 5 seconds
+          Notify :: sends a message to the lab or doctor
+          Approved summary :: or "Summary pending"
+  Nurse
+    Own queue :: sample to be taken
+    Confirm identity, then patient screen
+    Sees care details :: reason, allergies, test, sample number
+    Marks "Sample taken"
+    Can notify the lab or doctor
+  Lab
+    Own queue :: sample taken, in lab, result ready
+    Messages waiting :: one tap reply from a fixed list
+    Marks lab steps done
+  Doctor
+    Own queue :: with doctor, test ordered, review, next steps
+    Marks doctor steps done, or "No test needed"
+    Summary
+      Draft :: template from notes, never copies the notes
+      Edit and save :: stays hidden from reception
+      Approve :: needs steps 1 to 7 finished, what happens next and what to tell the patient
+      Edit after approval :: goes back to pending until approved again
+Rules the server applies
+  Current step :: the first step not done and not marked not needed
+  Delayed :: in progress and minutes passed are more than expected (equal is not late)
+  Update missing :: an unfinished step has a later step already done
+  Completing a step
+    Wrong role :: refused (403)
+    Not the current step, or already done :: refused (409)
+    Accepted :: records who, role and time, then the next step's timer starts
+  Who gets a notification
+    Registered :: nobody
+    Sample taken, In lab, Result ready :: the lab
+    All doctor steps :: the doctor
+    Reply :: only that team, once, from the fixed list
+  Say to the patient
+    Visit complete :: the approved sentence from the doctor
+    Update missing :: "Let me confirm where your visit has reached."
+    Otherwise :: a plain sentence for the current step
+      Late :: adds "This is taking longer than usual."
+      Lab replied "Ready soon" or "Still processing" :: repeats that
+      Asked, no reply yet :: "We have asked for an update."
+    Never includes results, diagnosis or test names
+  Similar names :: spelling match of 85 percent or more
+Who sees what
+  Reception :: name, age, birth date, file number, phone, times, steps, messages, approved summary
+  Nurse :: reception items, plus reason, allergies, test, sample; result only after doctor review
+  Lab :: no phone and no summary; test, urgency, sample, result
+  Doctor :: everything, including private notes and the unapproved draft
+  Desk board :: initials, file number, step and minutes only
+  Important limit :: the role switch is not a login
+Data tree
+  patients :: one row per person
+    id, full name, date of birth, file number, phone, check-in time
+    reason for visit, allergies, doctor notes
+    tests :: none or one
+      name, urgency, sample number, result
+    steps :: exactly eight
+      step, status (pending, in progress, done, not needed)
+      started, finished, who, role
+    messages :: any number
+      step, to which team, note, who sent, when
+      reply, who replied, when
+    summaries :: one
+      status (pending or approved), unapproved draft
+      what happens next, where to go, what to tell the patient, help needed
+      approved by, when
+How the pieces connect
+  Screens :: React, folder frontend/src
+    App.jsx :: views and navigation
+    reception/ :: Search, Board, Profile, Tracker, Messages
+    staff/ :: Inbox, DoctorSummary
+  Server :: Python FastAPI, folder backend
+    main.py :: the requests below
+      GET /api/settings, /api/board, /api/patients, /api/patients/{id}, /api/messages
+      POST steps/{step}/complete and steps/{step}/not-needed
+      POST patient messages and message reply
+      POST summary/draft and summary/approve, PUT summary
+    rules.py :: delays, order, privacy, patient sentence
+    summary.py :: draft template
+    db.py :: SQLite storage
+    seed.py :: loads the patients
+    tests/ :: automated checks
+  Settings :: hospital.json holds steps, rooms, waiting times, quick messages
+  Test data :: data/patients.json, 30 made-up patients
+  Where it runs
+    On one PC :: SQLite file, works offline, use this for the recording
+    Online :: gnh-track.vercel.app, data resets when the server restarts
+Judging, out of 100
+  Task improvement :: one search answers "where is my result"
+  Accuracy :: right patient, right step, late and missing flags, tests
+  Privacy and staff review :: server hides clinical data, doctor approval
+  Usability :: phone and desk screens, colour always with words
+  Cost and upkeep :: free software on one ordinary PC
+  Hand in :: repository and 2 minute video by 5:00 AM
+</script>
+<script>
+(function () {
+  var lines = document.getElementById('tree').textContent.split('\n').filter(function (l) { return l.trim(); });
+  var root = { kids: [] }, stack = [root];
+  lines.forEach(function (l) {
+    var depth = (l.length - l.replace(/^ +/, '').length) / 2;
+    var node = { text: l.trim(), kids: [] };
+    stack[depth].kids.push(node);
+    stack[depth + 1] = node;
+    stack.length = depth + 2;
+  });
+  function label(text) {
+    var parts = text.split(' :: '), s = document.createElement('span');
+    var n = document.createElement('span'); n.className = 'name'; n.textContent = parts[0]; s.appendChild(n);
+    if (parts[1]) { var m = document.createElement('span'); m.className = 'note'; m.textContent = ': ' + parts[1]; s.appendChild(m); }
+    return s;
+  }
+  function build(node, depth) {
+    if (!node.kids.length) { var leaf = document.createElement('div'); leaf.className = 'leaf'; leaf.appendChild(label(node.text)); return leaf; }
+    var d = document.createElement('details'); d.open = true;
+    var sum = document.createElement('summary'); sum.appendChild(label(node.text)); d.appendChild(sum);
+    var ul = document.createElement('ul');
+    node.kids.forEach(function (k) { var li = document.createElement('li'); li.appendChild(build(k, depth + 1)); ul.appendChild(li); });
+    d.appendChild(ul); return d;
+  }
+  var out = document.getElementById('out');
+  out.style.display = 'grid'; out.style.gap = '12px';
+  root.kids.forEach(function (k) { var box = document.createElement('section'); box.className = 'root'; box.appendChild(build(k, 0)); out.appendChild(box); });
+  function all(state) { document.querySelectorAll('details').forEach(function (d) { d.open = state; }); }
+  document.getElementById('open').onclick = function () { all(true); };
+  document.getElementById('close').onclick = function () { all(false); };
+})();
+</script>

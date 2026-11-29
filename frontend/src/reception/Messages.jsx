@@ -5,16 +5,11 @@ const TEAM = { lab: 'lab', doctor: 'doctor' }
 
 export default function Messages({ patient, role, staff, settings, act, busy }) {
   const [note, setNote] = useState('')
-  const [sent, setSent] = useState(false)
   const canSend = (role === 'reception' || role === 'nurse') && patient.notify_to
 
   const send = async (e) => {
     e.preventDefault()
-    setSent(false)
-    if (await act(`/patients/${patient.id}/messages`, 'POST', { by: staff, note: note.trim() })) {
-      setNote('')
-      setSent(true)
-    }
+    if (await act(`/patients/${patient.id}/messages`, 'POST', { by: staff, note: note.trim() })) setNote('')
   }
 
   return (
@@ -25,10 +20,8 @@ export default function Messages({ patient, role, staff, settings, act, busy }) 
           <div className="chips">
             {settings.quick_messages.map((m) => <button type="button" key={m} aria-pressed={note === m} onClick={() => setNote(m)}>{m}</button>)}
           </div>
-          <textarea aria-label="Message" rows={2} maxLength={200} placeholder="Message" value={note} onChange={(e) => { setNote(e.target.value); setSent(false) }} />
+          <textarea aria-label="Message" rows={2} maxLength={200} placeholder="Message" value={note} onChange={(e) => setNote(e.target.value)} />
           <button className="primary" disabled={busy || !note.trim()}>Send notification</button>
-          {sent && <p role="status">Notification sent.</p>}
-          <p className="muted">To phone instead, use the desk phone: lab extension {settings.lab_extension}.</p>
         </form>
       )}
       {!patient.messages.length && <p className="muted">No messages yet.</p>}
