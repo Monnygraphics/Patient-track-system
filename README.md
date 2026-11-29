@@ -26,6 +26,9 @@ Run `python backend/seed.py` again before a demo or recording. Timers keep runni
 
 ## What it does
 
+- **Menu:** Home, Patients (including completed), Register, Messages, Reports, Settings and Help. Pick your role under "Viewing as". There are no logins yet.
+- **Register:** reception or a nurse starts a new visit, with a warning when the name looks like an existing one.
+- **Settings:** your name, larger text, rooms, waiting times, quick messages and reloading the starting patients.
 - **Desk board:** delayed visits first, then missing updates. Initials and file numbers only, because patients may see the screen.
 - **Say to the patient:** a plain sentence built from recorded steps and doctor-approved text.
 - Search by up to three names or a file number, with similar name warnings.
