@@ -6,7 +6,7 @@ import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
 import '@fontsource/yantramanav/500.css'
 import '@fontsource/yantramanav/700.css'
-import App from './App.jsx'
+import Root from './Root.jsx'
 import './styles.css'
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<Root />)

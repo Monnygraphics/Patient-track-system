@@ -11,3 +11,6 @@ dummy-data
 supabase-schema.sql
 team-repo-qr.html
 backend/settings.local.json
+backend/users.db
+backend/demo-logins.txt
+demo-logins.txt

@@ -7,7 +7,8 @@ export async function call(role, path, method = 'GET', body) {
   try {
     res = await fetch('/api' + path, {
       method,
-      headers: { 'X-Role': role, 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     })
   } catch {
@@ -15,6 +16,8 @@ export async function call(role, path, method = 'GET', body) {
   }
   const data = await res.json().catch(() => null)
   if (!res.ok) {
+    // The session ended: back to the sign in page.
+    if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('pts-signed-out'))
     const detail = data && typeof data.detail === 'string' ? data.detail : null
     throw new Error(detail || (res.status >= 500 ? OFFLINE : 'Please check what you entered.'))
   }

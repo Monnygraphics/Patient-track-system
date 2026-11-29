@@ -28,7 +28,9 @@ Run `python backend/seed.py` again before a demo or recording. Timers keep runni
 
 ## What it does
 
-- **Menu:** Home, Patients (including completed), Register, Messages, Reports, Settings and Help. Pick your role under "Viewing as". There are no logins yet.
+- **Sign in:** every person has an account. An administrator adds, edits, suspends, deletes and resets users, and sees account activity. Each role gets its own screens, and the server refuses everything else.
+- **First run:** starting accounts are made with random passwords in `backend/demo-logins.txt` (never committed).
+- **Menu:** Home, Patients, Register, Messages, Reports, Account and Help, depending on your role. Administrators get Users, Activity, Settings and Account.
 - **Register:** reception or a nurse starts a new visit, with a warning when the name looks like an existing one.
 - **Settings:** your name, larger text, rooms, waiting times, quick messages and reloading the starting patients.
 - **Desk board:** delayed visits first, then missing updates. Initials and file numbers only, because patients may see the screen.
@@ -44,7 +46,7 @@ Run `python backend/seed.py` again before a demo or recording. Timers keep runni
 - The server builds each response from an allow list for the role. Reception never receives reason for visit, allergies, test details, results, doctor notes or drafts.
 - Replies from the lab and doctor come from a fixed list, so results cannot be typed into them.
 - Messages typed by reception or nurses are free text. Do not put clinical detail in them.
-- **The role switch is a demo, not security.** Anyone can choose any role. Real use needs staff logins, access logs, encryption, backups and a data protection review.
+- Sign in uses salted password hashes, lockout after five wrong tries and sessions that end after eight hours. Real use still needs HTTPS, backups, encryption and a data protection review.
 - The map is a made-up floor plan. A patient's position follows the steps staff record. Nothing tracks the patient.
 - Waiting times, room names and the lab extension are demo values. Change them in `hospital.json`.
 - AI drafting is not built. Summaries use templates.
