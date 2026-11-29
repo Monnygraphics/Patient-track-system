@@ -17,7 +17,6 @@ const GUIDE = [
 export default function Help({ settings }) {
   return (
     <section className="page narrow">
-      <h1>Help</h1>
       {GUIDE.map(([role, lines]) => (
         <article className="card" key={role}>
           <h2>{role}</h2>

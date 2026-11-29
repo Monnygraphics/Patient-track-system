@@ -39,7 +39,6 @@ export default function Settings({ role, name, setName, large, setLarge, setting
 
   return (
     <section className="page narrow">
-      <h1>Settings</h1>
       {note && <p className="reply" role="status">{note}</p>}
       {problem && <p className="error" role="alert">{problem}</p>}
       <article className="card">

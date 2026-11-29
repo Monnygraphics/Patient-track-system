@@ -8,7 +8,6 @@ export default function Reports({ role }) {
 
   return (
     <section className="page">
-      <h1>Reports</h1>
       <div className="stats">
         {tiles.map(([label, value, tone]) => <div key={label} className={'stat ' + tone}><span className="num">{value}</span><span className="cap">{label}</span></div>)}
       </div>

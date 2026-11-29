@@ -81,6 +81,8 @@ export default function Profile({ id, role, staff, settings, back }) {
       <div className="columns">
         <div className="stack">
           <Tracker patient={p} />
+          <details className="times">
+            <summary>Step times and who did them</summary>
           <ol className="steps">
             {p.steps.map((s) => {
               const st = stateOf(s)
@@ -93,6 +95,7 @@ export default function Profile({ id, role, staff, settings, back }) {
               )
             })}
           </ol>
+          </details>
         </div>
 
         <div className="stack side">
